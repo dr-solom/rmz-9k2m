@@ -13,6 +13,7 @@ h1{font-size:26px;line-height:1.3;color:var(--green);margin:10px 0 4px}
 .sub{margin:0;color:var(--ink2);font-size:15px}
 .legend{margin:12px 0 0;padding:10px 12px;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);font-size:14px;color:var(--ink2)}
 .legend b{color:var(--ink)}
+.rule2{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
 .sbar{position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0 6px;border-bottom:1.5px solid var(--line)}
 #q{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink)}
 #q:focus{outline:3px solid var(--greenbg);border-color:var(--green)}
@@ -37,7 +38,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 .syms{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:8px}
 .sr{background:#fff;border:1.5px solid var(--line);border-radius:7px;padding:8px 10px}
 .symh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
-.sy{direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:800;color:#fff;background:var(--green);border-radius:6px;padding:0 8px}
+.sy{font-size:16px;font-weight:800;color:#fff;background:var(--green);border-radius:6px;padding:0 9px;line-height:1.7}
+.sy.lat{direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--paper2);color:var(--ink2);border:1px solid var(--line);padding:0 7px}
 .sen{font-size:12px;color:var(--ink2);font-style:italic;direction:ltr;unicode-bidi:isolate;opacity:.9}
 .sar{font-weight:800;font-size:15px}
 .sp{margin:2px 0;font-size:15px}
@@ -52,7 +54,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <h1>الرموز والقوانين بالإنجليزي ومعناها بالعربي</h1>
 <p class="sub">كل رمز في قوانين الكتب: الرمز زي ما هو مكتوب، والكلمة الكاملة اللي جاي منها، والترجمة العربية، وبعدها شرح بسيط لأي حد، وشرح أعمق للي فاهم.</p>
 <div class="draft">نسخة للمراجعة بس · مش منشورة على الموقع ولا التطبيق</div>
-<div class="legend"><b>بتقرا كل رمز إزاي:</b> الرمز الإنجليزي أول حاجة، جنبه الكلمة الكاملة، وبعدها الترجمة العربية، وبعدهم سطر «ببساطة» لأي حد، وسطر «بالتفصيل» للي عايز يفهم أكتر.</div>
+<div class="legend"><b>بتقرا كل رمز إزاي:</b> الحرف أو الاختصار بقى عربي وهو العنوان، وجنبه أصله الإنجليزي صغير، والكلمة الكاملة بالإنجليزي ومعناها العربي، وبعدهم سطر «ببساطة» لأي حد وسطر «بالتفصيل» للي فاهم.
+<div class="rule2"><b>الحرف الواحد</b> بنكتب معناه العربي هو العنوان (زي: التكلفة C، الإيراد R) لأنه متاخد من الكلمة الأصلية. <b>والاختصار</b> بنكتبه حروف عربي (زي: م ك = MC = التكلفة الحدية).</div></div>
+<div class="legend"><b>إزاي تقرا الأرقام زي الكتاب:</b> الأرقام بتفضل زي ما هي (1، 2، 0.5) والقراءة بالعربي: 150 مية وخمسين · 12,500 اتناشر ألف وخمسمية · 250,000 ميتين وخمسين ألف · 0.5 نص · 0.25 ربع · 0.75 تلاتة أرباع · 3.75 تلاتة وخمسة وسبعين من مية · 25% خمسة وعشرين في المية (ربع) · 1/2 نص · 3/4 تلاتة أرباع · 5 × 3 خمسة في تلاتة · 10 ÷ 2 عشرة على اتنين · −500 سالب خمسمية. ولو الرقم في قانون: p = 150 بتتقرا «پي = مية وخمسين جنيه».</div>
 <div class="sbar"><input id="q" type="search" placeholder="دوّر على رمز أو كلمة، مثلا: MC أو التكلفة الحدية" autocomplete="off">
 <div class="chips" id="chips"><button class="chip on" data-f="all">الكل</button><button class="chip" data-f="business-math">رياضيات الأعمال</button><button class="chip" data-f="management">إدارة الأعمال</button></div>
 <p class="cnt" id="cnt"></p></div>
@@ -66,10 +70,10 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>القيمة اللي بنحسبها = الميل × المتغير اللي بنتحكم فيه + الجزء الثابت</div>
 <div>الميل = (تاني قيمة − أول قيمة) ÷ (تاني متغير − أول متغير)</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">y</b><span class="sar">القيمة المحسوبة</span><span class="sen">Y-axis (vertical axis)</span></div><p class="sp"><b>ببساطة:</b> القيمة اللي بتطلع في الآخر من المعادلة.</p><p class="sf"><b>بالتفصيل:</b> المتغير التابع اللي بيتحسب بعد ما نعوّض بـ x؛ في مسائلنا بتبقى التكلفة أو الإيراد أو الربح.</p></li>
-<li class="sr"><div class="symh"><b class="sy">x</b><span class="sar">المتغير المستقل</span><span class="sen">X-axis (horizontal axis)</span></div><p class="sp"><b>ببساطة:</b> الحاجة اللي بنغيّرها بإيدينا.</p><p class="sf"><b>بالتفصيل:</b> المتغير اللي بنتحكم فيه: الكمية المنتجة أو السعر أو عدد الوحدات، وكل قيمة ليه بتقابلها قيمة واحدة للناتج.</p></li>
-<li class="sr"><div class="symh"><b class="sy">m</b><span class="sar">الميل</span><span class="sen">Slope</span></div><p class="sp"><b>ببساطة:</b> معدل التغير: الناتج بيزيد كام لما المتغير يزيد واحد.</p><p class="sf"><b>بالتفصيل:</b> في دالة التكلفة هو التكلفة المتغيرة للوحدة، وفي دالة الإيراد هو سعر البيع. بنحسبه من فرق القيم ÷ فرق المتغيرات.</p></li>
-<li class="sr"><div class="symh"><b class="sy">b</b><span class="sar">الجزء الثابت</span><span class="sen">Y-intercept</span></div><p class="sp"><b>ببساطة:</b> قيمة الناتج وقت ما المتغير بصفر.</p><p class="sf"><b>بالتفصيل:</b> نقطة تقاطع الخط مع المحور الرأسي؛ في دالة التكلفة بتساوي التكلفة الثابتة، وفي دالة الطلب بتبقى أعلى كمية مطلوبة لو السعر صفر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">القيمة المحسوبة</b><b class="sy lat">y</b><span class="sen">Y-axis (vertical axis)</span></div><p class="sp"><b>ببساطة:</b> القيمة اللي بتطلع في الآخر من المعادلة.</p><p class="sf"><b>بالتفصيل:</b> المتغير التابع اللي بيتحسب بعد ما نعوّض بـ x؛ في مسائلنا بتبقى التكلفة أو الإيراد أو الربح.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">المتغير المستقل</b><b class="sy lat">x</b><span class="sen">X-axis (horizontal axis)</span></div><p class="sp"><b>ببساطة:</b> الحاجة اللي بنغيّرها بإيدينا.</p><p class="sf"><b>بالتفصيل:</b> المتغير اللي بنتحكم فيه: الكمية المنتجة أو السعر أو عدد الوحدات، وكل قيمة ليه بتقابلها قيمة واحدة للناتج.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الميل</b><b class="sy lat">m</b><span class="sen">Slope</span></div><p class="sp"><b>ببساطة:</b> معدل التغير: الناتج بيزيد كام لما المتغير يزيد واحد.</p><p class="sf"><b>بالتفصيل:</b> في دالة التكلفة هو التكلفة المتغيرة للوحدة، وفي دالة الإيراد هو سعر البيع. بنحسبه من فرق القيم ÷ فرق المتغيرات.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الجزء الثابت</b><b class="sy lat">b</b><span class="sen">Y-intercept</span></div><p class="sp"><b>ببساطة:</b> قيمة الناتج وقت ما المتغير بصفر.</p><p class="sf"><b>بالتفصيل:</b> نقطة تقاطع الخط مع المحور الرأسي؛ في دالة التكلفة بتساوي التكلفة الثابتة، وفي دالة الطلب بتبقى أعلى كمية مطلوبة لو السعر صفر.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> أي علاقة خطية بين متغيرين: تكلفة مع الكمية، إيراد مع السعر، عرض مع السعر.</p>
 </article>
@@ -82,10 +86,10 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>التكلفة المتغيرة الكلية = التكلفة المتغيرة للوحدة × الكمية</div>
 <div>متوسط التكلفة المتغيرة = التكلفة المتغيرة الكلية ÷ الكمية = التكلفة المتغيرة للوحدة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">C(x)</b><span class="sar">دالة التكلفة الكلية</span><span class="sen">Total Cost function</span></div><p class="sp"><b>ببساطة:</b> كل اللي بيتدفع عشان ننتج الكمية دي.</p><p class="sf"><b>بالتفصيل:</b> مجموع الثابت والمتغير عند كمية معينة، وبنبدأ بيها أي مسألة تكلفة أو ربح.</p></li>
-<li class="sr"><div class="symh"><b class="sy">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> الفلوس اللي بتتدفع سواء أنتجنا أو لأ.</p><p class="sf"><b>بالتفصيل:</b> إيجار، رواتب ثابتة، تأمين، إهلاك بالقسط الثابت؛ مش بتتغير مع الكمية وعشان كده بتتكتب كرقم واحد مش مضروب في x.</p></li>
-<li class="sr"><div class="symh"><b class="sy">VC</b><span class="sar">التكلفة المتغيرة للوحدة</span><span class="sen">Variable Cost per unit</span></div><p class="sp"><b>ببساطة:</b> اللي بتتدفع مع كل وحدة لوحدها.</p><p class="sf"><b>بالتفصيل:</b> مواد خام وعمالة مباشرة وتغليف؛ لو أنتجت وحدة زيادة تدفعها مرة زيادة، وعشان كده بتتضرب في الكمية.</p></li>
-<li class="sr"><div class="symh"><b class="sy">AVC</b><span class="sar">متوسط التكلفة المتغيرة</span><span class="sen">Average Variable Cost</span></div><p class="sp"><b>ببساطة:</b> التكلفة المتغيرة للوحدة الواحدة في المتوسط.</p><p class="sf"><b>بالتفصيل:</b> التكلفة المتغيرة الكلية ÷ عدد الوحدات؛ في الدالة الخطية بتطلع مساوية لـ VC لأنها ثابتة لكل وحدة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ك(كس)</b><b class="sy lat">C(x)</b><span class="sar">دالة التكلفة الكلية</span><span class="sen">Total Cost function</span></div><p class="sp"><b>ببساطة:</b> كل اللي بيتدفع عشان ننتج الكمية دي.</p><p class="sf"><b>بالتفصيل:</b> مجموع الثابت والمتغير عند كمية معينة، وبنبدأ بيها أي مسألة تكلفة أو ربح.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ف ك</b><b class="sy lat">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> الفلوس اللي بتتدفع سواء أنتجنا أو لأ.</p><p class="sf"><b>بالتفصيل:</b> إيجار، رواتب ثابتة، تأمين، إهلاك بالقسط الثابت؛ مش بتتغير مع الكمية وعشان كده بتتكتب كرقم واحد مش مضروب في x.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ڤ ك</b><b class="sy lat">VC</b><span class="sar">التكلفة المتغيرة للوحدة</span><span class="sen">Variable Cost per unit</span></div><p class="sp"><b>ببساطة:</b> اللي بتتدفع مع كل وحدة لوحدها.</p><p class="sf"><b>بالتفصيل:</b> مواد خام وعمالة مباشرة وتغليف؛ لو أنتجت وحدة زيادة تدفعها مرة زيادة، وعشان كده بتتضرب في الكمية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا ڤ ك</b><b class="sy lat">AVC</b><span class="sar">متوسط التكلفة المتغيرة</span><span class="sen">Average Variable Cost</span></div><p class="sp"><b>ببساطة:</b> التكلفة المتغيرة للوحدة الواحدة في المتوسط.</p><p class="sf"><b>بالتفصيل:</b> التكلفة المتغيرة الكلية ÷ عدد الوحدات؛ في الدالة الخطية بتطلع مساوية لـ VC لأنها ثابتة لكل وحدة.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما التكلفة تزيد بمقدار ثابت مع كل وحدة (علاقة خطية).</p>
 </article>
@@ -98,11 +102,11 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الربح = الإيراد الكلي − التكلفة الكلية</div>
 <div>الربح = (سعر البيع − التكلفة المتغيرة للوحدة) × الكمية − التكلفة الثابتة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">R(x)</b><span class="sar">دالة الإيراد الكلي</span><span class="sen">Total Revenue function</span></div><p class="sp"><b>ببساطة:</b> فلوس البيع قبل ما نخصم أي تكلفة.</p><p class="sf"><b>بالتفصيل:</b> سعر الوحدة × الكمية المباعة، وأول خطوة في أي مسألة ربح لأن الربح = إيراد − تكلفة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">p</b><span class="sar">سعر بيع الوحدة</span><span class="sen">Price per unit</span></div><p class="sp"><b>ببساطة:</b> سعر الوحدة اللي بنبيع بيها.</p><p class="sf"><b>بالتفصيل:</b> لو السعر ثابت بنضربه في الكمية؛ ولو بيتغير مع الكمية يبقى لازم نستخدم دالة الطلب بدل السعر الثابت.</p></li>
-<li class="sr"><div class="symh"><b class="sy">P(x)</b><span class="sar">دالة الربح</span><span class="sen">Profit function</span></div><p class="sp"><b>ببساطة:</b> اللي بيفضل بعد ما نشيل التكلفة من الإيراد.</p><p class="sf"><b>بالتفصيل:</b> الإيراد ناقص التكلفة؛ لو طلع سالب يبقى خسارة، ومش معناها وقف الإنتاج فوراً لأن التكلفة الثابتة بتتدفع في الحالتين.</p></li>
-<li class="sr"><div class="symh"><b class="sy">v</b><span class="sar">التكلفة المتغيرة للوحدة</span><span class="sen">Variable Cost per unit</span></div><p class="sp"><b>ببساطة:</b> نفس VC: تكلفة كل وحدة على حدة.</p><p class="sf"><b>بالتفصيل:</b> الفرق بينها وبين السعر هو اللي بيغطي التكلفة الثابتة، وبنسميه هامش المساهمة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> اللي بتتدفع مرة واحدة مهما كانت الكمية.</p><p class="sf"><b>بالتفصيل:</b> بتتطرح كرقم واحد في دالة الربح، وعشان كده أي زيادة فيها بتنزّل الربح بنفس المقدار.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ر(كس)</b><b class="sy lat">R(x)</b><span class="sar">دالة الإيراد الكلي</span><span class="sen">Total Revenue function</span></div><p class="sp"><b>ببساطة:</b> فلوس البيع قبل ما نخصم أي تكلفة.</p><p class="sf"><b>بالتفصيل:</b> سعر الوحدة × الكمية المباعة، وأول خطوة في أي مسألة ربح لأن الربح = إيراد − تكلفة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">سعر بيع الوحدة</b><b class="sy lat">p</b><span class="sen">Price per unit</span></div><p class="sp"><b>ببساطة:</b> سعر الوحدة اللي بنبيع بيها.</p><p class="sf"><b>بالتفصيل:</b> لو السعر ثابت بنضربه في الكمية؛ ولو بيتغير مع الكمية يبقى لازم نستخدم دالة الطلب بدل السعر الثابت.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">پ(كس)</b><b class="sy lat">P(x)</b><span class="sar">دالة الربح</span><span class="sen">Profit function</span></div><p class="sp"><b>ببساطة:</b> اللي بيفضل بعد ما نشيل التكلفة من الإيراد.</p><p class="sf"><b>بالتفصيل:</b> الإيراد ناقص التكلفة؛ لو طلع سالب يبقى خسارة، ومش معناها وقف الإنتاج فوراً لأن التكلفة الثابتة بتتدفع في الحالتين.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">التكلفة المتغيرة للوحدة</b><b class="sy lat">v</b><span class="sen">Variable Cost per unit</span></div><p class="sp"><b>ببساطة:</b> نفس VC: تكلفة كل وحدة على حدة.</p><p class="sf"><b>بالتفصيل:</b> الفرق بينها وبين السعر هو اللي بيغطي التكلفة الثابتة، وبنسميه هامش المساهمة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ف ك</b><b class="sy lat">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> اللي بتتدفع مرة واحدة مهما كانت الكمية.</p><p class="sf"><b>بالتفصيل:</b> بتتطرح كرقم واحد في دالة الربح، وعشان كده أي زيادة فيها بتنزّل الربح بنفس المقدار.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لحساب إيراد أو ربح عند كمية معينة، أو عدد الوحدات المطلوب لربح مستهدف.</p>
 </article>
@@ -115,9 +119,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>عدد وحدات التعادل = التكلفة الثابتة ÷ (سعر البيع − التكلفة المتغيرة للوحدة)</div>
 <div>أقل سعر مقبول = (التكلفة الثابتة + التكلفة المتغيرة × الكمية) ÷ الكمية</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">x</b><span class="sar">كمية التعادل</span><span class="sen">Break-even quantity</span></div><p class="sp"><b>ببساطة:</b> كام وحدة لازم تبيعها عشان متخسرش ومتكسبش.</p><p class="sf"><b>بالتفصيل:</b> عدد الوحدات اللي بتغطي كل التكاليف بالظبط؛ أي وحدة بعدها بتبدأ تحقق ربح، وأي وحدة قبلها خسارة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">p − v</b><span class="sar">هامش المساهمة للوحدة</span><span class="sen">Contribution margin per unit</span></div><p class="sp"><b>ببساطة:</b> الجزء من سعر الوحدة اللي بيروح لتغطية التكاليف الثابتة.</p><p class="sf"><b>بالتفصيل:</b> الفرق بين السعر والتكلفة المتغيرة؛ كل ما زاد، التعادل بييجي بكمية أقل، وعشان كده بيهم في قرارات السعر.</p></li>
-<li class="sr"><div class="symh"><b class="sy">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي بنقسم عليه عشان نعرف كمية التعادل.</p><p class="sf"><b>بالتفصيل:</b> لو التكلفة الثابتة زادت 10%، كمية التعادل بتزيد 10% برضه لأن العلاقة بينهم طردية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">كمية التعادل</b><b class="sy lat">x</b><span class="sen">Break-even quantity</span></div><p class="sp"><b>ببساطة:</b> كام وحدة لازم تبيعها عشان متخسرش ومتكسبش.</p><p class="sf"><b>بالتفصيل:</b> عدد الوحدات اللي بتغطي كل التكاليف بالظبط؛ أي وحدة بعدها بتبدأ تحقق ربح، وأي وحدة قبلها خسارة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">پ − ڤ</b><b class="sy lat">p − v</b><span class="sar">هامش المساهمة للوحدة</span><span class="sen">Contribution margin per unit</span></div><p class="sp"><b>ببساطة:</b> الجزء من سعر الوحدة اللي بيروح لتغطية التكاليف الثابتة.</p><p class="sf"><b>بالتفصيل:</b> الفرق بين السعر والتكلفة المتغيرة؛ كل ما زاد، التعادل بييجي بكمية أقل، وعشان كده بيهم في قرارات السعر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ف ك</b><b class="sy lat">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي بنقسم عليه عشان نعرف كمية التعادل.</p><p class="sf"><b>بالتفصيل:</b> لو التكلفة الثابتة زادت 10%، كمية التعادل بتزيد 10% برضه لأن العلاقة بينهم طردية.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نسأل: كام وحدة نبيعها عشان نغطي التكاليف من غير ربح ولا خسارة؟ أو أقل سعر مقبول؟</p>
 </article>
@@ -128,9 +132,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الميل = (تاني قيمة − أول قيمة) ÷ (تاني متغير − أول متغير)</div>
 <div>قيمة y ناقص أول قيمة = الميل × (المتغير ناقص أول متغير)</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">(x₁, y₁)</b><span class="sar">النقطة الأولى</span><span class="sen">First point</span></div><p class="sp"><b>ببساطة:</b> أول معلومة معاك: المتغير والناتج بتاعه.</p><p class="sf"><b>بالتفصيل:</b> بتتحط في الصيغة بدل x₁ و y₁، وأي نقطة من النقطتين تنفع تبدأ بيها.</p></li>
-<li class="sr"><div class="symh"><b class="sy">(x₂, y₂)</b><span class="sar">النقطة الثانية</span><span class="sen">Second point</span></div><p class="sp"><b>ببساطة:</b> تاني معلومة معاك من نفس العلاقة.</p><p class="sf"><b>بالتفصيل:</b> لازم تكون من نفس العلاقة، ولو النقطتين ليهم نفس x يبقى الميل غير معرّف والخط رأسي.</p></li>
-<li class="sr"><div class="symh"><b class="sy">m</b><span class="sar">الميل المحسوب</span><span class="sen">Slope</span></div><p class="sp"><b>ببساطة:</b> معدل التغير اللي طلع من النقطتين.</p><p class="sf"><b>بالتفصيل:</b> بعد ما نجيبه بنكتب المعادلة بصيغة الميل والنقطة: y ناقص أول قيمة = الميل × (x ناقص أول متغير).</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">(كس₁, ي₁)</b><b class="sy lat">(x₁, y₁)</b><span class="sar">النقطة الأولى</span><span class="sen">First point</span></div><p class="sp"><b>ببساطة:</b> أول معلومة معاك: المتغير والناتج بتاعه.</p><p class="sf"><b>بالتفصيل:</b> بتتحط في الصيغة بدل x₁ و y₁، وأي نقطة من النقطتين تنفع تبدأ بيها.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">(كس₂, ي₂)</b><b class="sy lat">(x₂, y₂)</b><span class="sar">النقطة الثانية</span><span class="sen">Second point</span></div><p class="sp"><b>ببساطة:</b> تاني معلومة معاك من نفس العلاقة.</p><p class="sf"><b>بالتفصيل:</b> لازم تكون من نفس العلاقة، ولو النقطتين ليهم نفس x يبقى الميل غير معرّف والخط رأسي.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الميل المحسوب</b><b class="sy lat">m</b><span class="sen">Slope</span></div><p class="sp"><b>ببساطة:</b> معدل التغير اللي طلع من النقطتين.</p><p class="sf"><b>بالتفصيل:</b> بعد ما نجيبه بنكتب المعادلة بصيغة الميل والنقطة: y ناقص أول قيمة = الميل × (x ناقص أول متغير).</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما البيانات معاك على شكل نقطتين (مثلا: إنتاج 100 وحدات تكلفته 5000، و200 وحدات تكلفته 9000).</p>
 </article>
@@ -143,12 +147,12 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الميل المقدَّر = [مجموع y − الجزء الثابت × مجموع x] ÷ عدد المشاهدات</div>
 <div>القيمة المقدَّرة = الجزء الثابت + الميل × المتغير</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">n</b><span class="sar">عدد المشاهدات</span><span class="sen">Number of observations</span></div><p class="sp"><b>ببساطة:</b> عدد الصفوف اللي في الجدول.</p><p class="sf"><b>بالتفصيل:</b> عدد أزواج البيانات؛ بيدخل في البسط والمقام في صيغة الميل والجزء الثابت، ولو الجدول 6 صفوف تبقى 6.</p></li>
-<li class="sr"><div class="symh"><b class="sy">Σx</b><span class="sar">مجموع قيم x</span><span class="sen">Sum of x values</span></div><p class="sp"><b>ببساطة:</b> جمع عمود المتغير كله.</p><p class="sf"><b>بالتفصيل:</b> بنعمله في جدول مساعد مع Σy و Σxy قبل التعويض، لأن الصيغة محتاجة الأربعة مع بعض.</p></li>
-<li class="sr"><div class="symh"><b class="sy">Σy</b><span class="sar">مجموع قيم y</span><span class="sen">Sum of y values</span></div><p class="sp"><b>ببساطة:</b> جمع عمود الناتج كله.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم في حساب الميل بعد الجزء الثابت، ولو غلط فيه الميل يطلع غلط.</p></li>
-<li class="sr"><div class="symh"><b class="sy">Σxy</b><span class="sar">مجموع حاصل ضرب x في y</span><span class="sen">Sum of x·y products</span></div><p class="sp"><b>ببساطة:</b> لكل صف نضرب x في y وبعدين نجمع.</p><p class="sf"><b>بالتفصيل:</b> ده الرقم اللي بيفرّق بين الحساب الصح والغلط في المربعات الصغرى، وبيتحسب صف صف.</p></li>
-<li class="sr"><div class="symh"><b class="sy">b</b><span class="sar">الجزء الثابت المقدَّر</span><span class="sen">Estimated intercept</span></div><p class="sp"><b>ببساطة:</b> التكلفة الثابتة اللي طلعت من البيانات.</p><p class="sf"><b>بالتفصيل:</b> مش رقم متشاف بعينك لكن أفضل تقدير من النقط، وبيمثل التكلفة اللي بتتدفع حتى لو الكمية صفر.</p></li>
-<li class="sr"><div class="symh"><b class="sy">m</b><span class="sar">الميل المقدَّر</span><span class="sen">Estimated slope</span></div><p class="sp"><b>ببساطة:</b> التكلفة المتغيرة للوحدة اللي طلعت من البيانات.</p><p class="sf"><b>بالتفصيل:</b> لو طلع سالب في مسألة تكلفة يبقى في غلط في الجمع أو في ترتيب الصفوف، لأن التكلفة بتزيد مع الإنتاج.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">عدد المشاهدات</b><b class="sy lat">n</b><span class="sen">Number of observations</span></div><p class="sp"><b>ببساطة:</b> عدد الصفوف اللي في الجدول.</p><p class="sf"><b>بالتفصيل:</b> عدد أزواج البيانات؛ بيدخل في البسط والمقام في صيغة الميل والجزء الثابت، ولو الجدول 6 صفوف تبقى 6.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مجموع قيم x</b><b class="sy lat">Σx</b><span class="sen">Sum of x values</span></div><p class="sp"><b>ببساطة:</b> جمع عمود المتغير كله.</p><p class="sf"><b>بالتفصيل:</b> بنعمله في جدول مساعد مع Σy و Σxy قبل التعويض، لأن الصيغة محتاجة الأربعة مع بعض.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مجموع قيم y</b><b class="sy lat">Σy</b><span class="sen">Sum of y values</span></div><p class="sp"><b>ببساطة:</b> جمع عمود الناتج كله.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم في حساب الميل بعد الجزء الثابت، ولو غلط فيه الميل يطلع غلط.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مجموع كس ي</b><b class="sy lat">Σxy</b><span class="sar">مجموع حاصل ضرب x في y</span><span class="sen">Sum of x·y products</span></div><p class="sp"><b>ببساطة:</b> لكل صف نضرب x في y وبعدين نجمع.</p><p class="sf"><b>بالتفصيل:</b> ده الرقم اللي بيفرّق بين الحساب الصح والغلط في المربعات الصغرى، وبيتحسب صف صف.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الجزء الثابت المقدَّر</b><b class="sy lat">b</b><span class="sen">Estimated intercept</span></div><p class="sp"><b>ببساطة:</b> التكلفة الثابتة اللي طلعت من البيانات.</p><p class="sf"><b>بالتفصيل:</b> مش رقم متشاف بعينك لكن أفضل تقدير من النقط، وبيمثل التكلفة اللي بتتدفع حتى لو الكمية صفر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الميل المقدَّر</b><b class="sy lat">m</b><span class="sen">Estimated slope</span></div><p class="sp"><b>ببساطة:</b> التكلفة المتغيرة للوحدة اللي طلعت من البيانات.</p><p class="sf"><b>بالتفصيل:</b> لو طلع سالب في مسألة تكلفة يبقى في غلط في الجمع أو في ترتيب الصفوف، لأن التكلفة بتزيد مع الإنتاج.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما البيانات كتير ومش على خط واحد بالضبط، وعايز أفضل خط يمرّ قريب من كل النقط.</p>
 </article>
@@ -159,9 +163,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الميل = التغير في التكلفة ÷ التغير في الكمية</div>
 <div>التكلفة عند كمية + 1 ناقص التكلفة عند الكمية = الميل في الدالة الخطية</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">ΔC</b><span class="sar">التغير في التكلفة</span><span class="sen">Change in Cost</span></div><p class="sp"><b>ببساطة:</b> التكلفة زادت قد إيه.</p><p class="sf"><b>بالتفصيل:</b> الفرق بين تكلفة كمية وتكلفة الكمية اللي بعدها؛ الدلتا معناها فرق مش ضرب.</p></li>
-<li class="sr"><div class="symh"><b class="sy">Δx</b><span class="sar">التغير في الكمية</span><span class="sen">Change in quantity</span></div><p class="sp"><b>ببساطة:</b> الكمية زادت قد إيه.</p><p class="sf"><b>بالتفصيل:</b> في الغالب بنخليها وحدة واحدة عشان نطلع تكلفة الوحدة الإضافية، ولو خليتها أكبر بتطلع متوسط مش حدي.</p></li>
-<li class="sr"><div class="symh"><b class="sy">m</b><span class="sar">تكلفة الوحدة الإضافية</span><span class="sen">Slope (Marginal cost)</span></div><p class="sp"><b>ببساطة:</b> تكلفة إنتاج وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> في الدالة الخطية ثابتة وبنساويها MC، وفي غير الخطية بتتغير مع كل كمية فبنحسبها بالاشتقاق.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">التغير في التكلفة</b><b class="sy lat">ΔC</b><span class="sen">Change in Cost</span></div><p class="sp"><b>ببساطة:</b> التكلفة زادت قد إيه.</p><p class="sf"><b>بالتفصيل:</b> الفرق بين تكلفة كمية وتكلفة الكمية اللي بعدها؛ الدلتا معناها فرق مش ضرب.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">التغير في الكمية</b><b class="sy lat">Δx</b><span class="sen">Change in quantity</span></div><p class="sp"><b>ببساطة:</b> الكمية زادت قد إيه.</p><p class="sf"><b>بالتفصيل:</b> في الغالب بنخليها وحدة واحدة عشان نطلع تكلفة الوحدة الإضافية، ولو خليتها أكبر بتطلع متوسط مش حدي.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">تكلفة الوحدة الإضافية</b><b class="sy lat">m</b><span class="sen">Slope (Marginal cost)</span></div><p class="sp"><b>ببساطة:</b> تكلفة إنتاج وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> في الدالة الخطية ثابتة وبنساويها MC، وفي غير الخطية بتتغير مع كل كمية فبنحسبها بالاشتقاق.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نسأل: تكلفة إنتاج وحدة زيادة كام؟ أو قارن مصنعين بتكاليف مختلفة.</p>
 </article>
@@ -172,8 +176,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>القيمة = الميل × (المتغير − أول متغير) + أول قيمة</div>
 <div>الجزء الثابت = أول قيمة − الميل × أول متغير</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">(x₁, y₁)</b><span class="sar">النقطة المعلومة</span><span class="sen">Given point</span></div><p class="sp"><b>ببساطة:</b> النقطة اللي السؤال بيديهالك.</p><p class="sf"><b>بالتفصيل:</b> لو السؤال ديك نقطتين، خد أي واحدة في الصيغة والناتج واحد؛ ولو ديك نقطة وميل بتعوّض على طول.</p></li>
-<li class="sr"><div class="symh"><b class="sy">m</b><span class="sar">الميل المعطى</span><span class="sen">Given slope</span></div><p class="sp"><b>ببساطة:</b> الميل اللي السؤال قاله.</p><p class="sf"><b>بالتفصيل:</b> لو مش معطى بنحسبه من النقطتين: فرق القيم ÷ فرق المتغيرات، وبعدين نكمّل بالصيغة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">(كس₁, ي₁)</b><b class="sy lat">(x₁, y₁)</b><span class="sar">النقطة المعلومة</span><span class="sen">Given point</span></div><p class="sp"><b>ببساطة:</b> النقطة اللي السؤال بيديهالك.</p><p class="sf"><b>بالتفصيل:</b> لو السؤال ديك نقطتين، خد أي واحدة في الصيغة والناتج واحد؛ ولو ديك نقطة وميل بتعوّض على طول.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الميل المعطى</b><b class="sy lat">m</b><span class="sen">Given slope</span></div><p class="sp"><b>ببساطة:</b> الميل اللي السؤال قاله.</p><p class="sf"><b>بالتفصيل:</b> لو مش معطى بنحسبه من النقطتين: فرق القيم ÷ فرق المتغيرات، وبعدين نكمّل بالصيغة.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما يديك نقطة وميل، أو نقطتين، وتطلب معادلة العلاقة.</p>
 </article>
@@ -184,9 +188,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>عدد وحدات التعادل = التكلفة الثابتة ÷ هامش المساهمة للوحدة</div>
 <div>عدد وحدات الربح المستهدف = (التكلفة الثابتة + الربح المطلوب) ÷ هامش المساهمة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> اللي بتتقسم على هامش المساهمة.</p><p class="sf"><b>بالتفصيل:</b> بتزود في حالة الربح المستهدف لأن الربح بيتحسب فوق تغطية التكاليف الثابتة كلها.</p></li>
-<li class="sr"><div class="symh"><b class="sy">p − v</b><span class="sar">هامش المساهمة</span><span class="sen">Contribution margin</span></div><p class="sp"><b>ببساطة:</b> الجزء اللي بيساهم في تغطية الثابت.</p><p class="sf"><b>بالتفصيل:</b> لو زاد، كمية التعادل وكمية الربح المستهدف بييجوا بكمية أقل؛ ولو قلّ، لازم تبيع أكتر عشان توصل لنفس الرقم.</p></li>
-<li class="sr"><div class="symh"><b class="sy">الهدف</b><span class="sar">الربح المطلوب</span><span class="sen">Target profit</span></div><p class="sp"><b>ببساطة:</b> الربح اللي عايز توصله.</p><p class="sf"><b>بالتفصيل:</b> بيتضاف على التكلفة الثابتة قبل القسمة، مش بيتقسم لوحده، لأن الأول بنغطي التكاليف وبعدين نكسب.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ف ك</b><b class="sy lat">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> اللي بتتقسم على هامش المساهمة.</p><p class="sf"><b>بالتفصيل:</b> بتزود في حالة الربح المستهدف لأن الربح بيتحسب فوق تغطية التكاليف الثابتة كلها.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">پ − ڤ</b><b class="sy lat">p − v</b><span class="sar">هامش المساهمة</span><span class="sen">Contribution margin</span></div><p class="sp"><b>ببساطة:</b> الجزء اللي بيساهم في تغطية الثابت.</p><p class="sf"><b>بالتفصيل:</b> لو زاد، كمية التعادل وكمية الربح المستهدف بييجوا بكمية أقل؛ ولو قلّ، لازم تبيع أكتر عشان توصل لنفس الرقم.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الربح المطلوب</b><b class="sy lat">الهدف</b><span class="sen">Target profit</span></div><p class="sp"><b>ببساطة:</b> الربح اللي عايز توصله.</p><p class="sf"><b>بالتفصيل:</b> بيتضاف على التكلفة الثابتة قبل القسمة، مش بيتقسم لوحده، لأن الأول بنغطي التكاليف وبعدين نكسب.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> تعادل، أو عدد وحدات لتحقيق ربح معين، أو قرار سعر.</p>
 </article>
@@ -199,11 +203,11 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الكمية المعروضة = الثابت الثاني + ميل العرض × السعر</div>
 <div>التوازن لما الكمية المطلوبة = الكمية المعروضة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">Qd</b><span class="sar">الكمية المطلوبة</span><span class="sen">Quantity demanded</span></div><p class="sp"><b>ببساطة:</b> قد إيه الناس عايزة تشتري عند سعر معين.</p><p class="sf"><b>بالتفصيل:</b> بتقل لما السعر يزيد، وعشان كده الميل سالب؛ وأي تغير في الدخل أو أذواق الناس بيحرّك الدالة كلها.</p></li>
-<li class="sr"><div class="symh"><b class="sy">Qs</b><span class="sar">الكمية المعروضة</span><span class="sen">Quantity supplied</span></div><p class="sp"><b>ببساطة:</b> قد إيه البائعين مستعدين يبيعوا عند سعر معين.</p><p class="sf"><b>بالتفصيل:</b> بتزيد لما السعر يزيد لأن البائع بيكسب أكتر، فالميل موجب؛ والتغير في تكلفة الإنتاج بيحرّك الدالة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">P</b><span class="sar">السعر</span><span class="sen">Price</span></div><p class="sp"><b>ببساطة:</b> السعر اللي بيتحدد في السوق.</p><p class="sf"><b>بالتفصيل:</b> المتغير اللي بنعوّض بيه في الدالتين؛ سعر التوازن هو اللي عنده الكميتين بيتساووا.</p></li>
-<li class="sr"><div class="symh"><b class="sy">a, c</b><span class="sar">الثوابت</span><span class="sen">Intercepts</span></div><p class="sp"><b>ببساطة:</b> الأرقام اللي بتحدد مكان كل دالة.</p><p class="sf"><b>بالتفصيل:</b> مش أرقام اقتصادية في حد ذاتها، لكن بتتحدد من بيانات السوق وبتمثل الكمية لو السعر صفر.</p></li>
-<li class="sr"><div class="symh"><b class="sy">b, d</b><span class="sar">ميل دالة الطلب وميل دالة العرض</span><span class="sen">Slope of demand / supply</span></div><p class="sp"><b>ببساطة:</b> قد إيه الكمية بتتغير مع كل جنيه في السعر.</p><p class="sf"><b>بالتفصيل:</b> b بتاعة الطلب ودايماً سالب، d بتاعة العرض ودايماً موجب؛ في طريقة الكتاب كل واحدة بتتكتب جنب الـ P بتاعتها.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ق د</b><b class="sy lat">Qd</b><span class="sar">الكمية المطلوبة</span><span class="sen">Quantity demanded</span></div><p class="sp"><b>ببساطة:</b> قد إيه الناس عايزة تشتري عند سعر معين.</p><p class="sf"><b>بالتفصيل:</b> بتقل لما السعر يزيد، وعشان كده الميل سالب؛ وأي تغير في الدخل أو أذواق الناس بيحرّك الدالة كلها.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ق س</b><b class="sy lat">Qs</b><span class="sar">الكمية المعروضة</span><span class="sen">Quantity supplied</span></div><p class="sp"><b>ببساطة:</b> قد إيه البائعين مستعدين يبيعوا عند سعر معين.</p><p class="sf"><b>بالتفصيل:</b> بتزيد لما السعر يزيد لأن البائع بيكسب أكتر، فالميل موجب؛ والتغير في تكلفة الإنتاج بيحرّك الدالة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">السعر</b><b class="sy lat">P</b><span class="sen">Price</span></div><p class="sp"><b>ببساطة:</b> السعر اللي بيتحدد في السوق.</p><p class="sf"><b>بالتفصيل:</b> المتغير اللي بنعوّض بيه في الدالتين؛ سعر التوازن هو اللي عنده الكميتين بيتساووا.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا, ك</b><b class="sy lat">a, c</b><span class="sar">الثوابت</span><span class="sen">Intercepts</span></div><p class="sp"><b>ببساطة:</b> الأرقام اللي بتحدد مكان كل دالة.</p><p class="sf"><b>بالتفصيل:</b> مش أرقام اقتصادية في حد ذاتها، لكن بتتحدد من بيانات السوق وبتمثل الكمية لو السعر صفر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ب, د</b><b class="sy lat">b, d</b><span class="sar">ميل دالة الطلب وميل دالة العرض</span><span class="sen">Slope of demand / supply</span></div><p class="sp"><b>ببساطة:</b> قد إيه الكمية بتتغير مع كل جنيه في السعر.</p><p class="sf"><b>بالتفصيل:</b> b بتاعة الطلب ودايماً سالب، d بتاعة العرض ودايماً موجب؛ في طريقة الكتاب كل واحدة بتتكتب جنب الـ P بتاعتها.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما ندور على السعر والكمية اللي السوق يستقر عندها.</p>
 </article>
@@ -218,12 +222,12 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>التكلفة الحدية = مشتقة التكلفة بالنسبة للكمية = التكلفة المتغيرة للوحدة</div>
 <div>التعادل: الكمية = التكلفة الثابتة ÷ (السعر − التكلفة المتغيرة)</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">C(x)</b><span class="sar">التكلفة الكلية</span><span class="sen">Total Cost function</span></div><p class="sp"><b>ببساطة:</b> كل تكاليف إنتاج الكمية.</p><p class="sf"><b>بالتفصيل:</b> مجموع الثابت والمتغير عند كمية معينة، وأساس حساب المتوسط والحدي والتعادل من نفس النموذج.</p></li>
-<li class="sr"><div class="symh"><b class="sy">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> اللي مش بتعتمد على الكمية.</p><p class="sf"><b>بالتفصيل:</b> بتتقسم على عدد الوحدات في حساب متوسط التكلفة، وعشان كده متوسط التكلفة بينزل كل ما الكمية تزيد.</p></li>
-<li class="sr"><div class="symh"><b class="sy">v</b><span class="sar">التكلفة المتغيرة للوحدة</span><span class="sen">Variable Cost per unit</span></div><p class="sp"><b>ببساطة:</b> بتتكرر مع كل وحدة.</p><p class="sf"><b>بالتفصيل:</b> في الدالة الخطية هي نفسها التكلفة الحدية، وده اللي بيميز النموذج الخطي عن التكعيبي.</p></li>
-<li class="sr"><div class="symh"><b class="sy">AC</b><span class="sar">متوسط التكلفة</span><span class="sen">Average Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الواحدة في المتوسط.</p><p class="sf"><b>بالتفصيل:</b> التكلفة الكلية ÷ الكمية؛ أهم رقم في قرار السعر لأن البيع تحت المتوسط معناه خسارة على المدى الطويل.</p></li>
-<li class="sr"><div class="symh"><b class="sy">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الأخيرة اللي أنتجتها.</p><p class="sf"><b>بالتفصيل:</b> مشتقة التكلفة؛ في النموذج الخطي ثابتة وتساوي v، وفي النماذج غير الخطية بتتغير وبنحسبها بالاشتقاق.</p></li>
-<li class="sr"><div class="symh"><b class="sy">p</b><span class="sar">سعر البيع</span><span class="sen">Price per unit</span></div><p class="sp"><b>ببساطة:</b> السعر اللي بتبيع بيه.</p><p class="sf"><b>بالتفصيل:</b> بيتقارن بالتكلفة المتغيرة عشان نطلع هامش المساهمة، وبالتكلفة المتوسطة عشان نعرف إحنا كسبانين ولا لأ.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ك(كس)</b><b class="sy lat">C(x)</b><span class="sar">التكلفة الكلية</span><span class="sen">Total Cost function</span></div><p class="sp"><b>ببساطة:</b> كل تكاليف إنتاج الكمية.</p><p class="sf"><b>بالتفصيل:</b> مجموع الثابت والمتغير عند كمية معينة، وأساس حساب المتوسط والحدي والتعادل من نفس النموذج.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ف ك</b><b class="sy lat">FC</b><span class="sar">التكلفة الثابتة</span><span class="sen">Fixed Cost</span></div><p class="sp"><b>ببساطة:</b> اللي مش بتعتمد على الكمية.</p><p class="sf"><b>بالتفصيل:</b> بتتقسم على عدد الوحدات في حساب متوسط التكلفة، وعشان كده متوسط التكلفة بينزل كل ما الكمية تزيد.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">التكلفة المتغيرة للوحدة</b><b class="sy lat">v</b><span class="sen">Variable Cost per unit</span></div><p class="sp"><b>ببساطة:</b> بتتكرر مع كل وحدة.</p><p class="sf"><b>بالتفصيل:</b> في الدالة الخطية هي نفسها التكلفة الحدية، وده اللي بيميز النموذج الخطي عن التكعيبي.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا ك</b><b class="sy lat">AC</b><span class="sar">متوسط التكلفة</span><span class="sen">Average Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الواحدة في المتوسط.</p><p class="sf"><b>بالتفصيل:</b> التكلفة الكلية ÷ الكمية؛ أهم رقم في قرار السعر لأن البيع تحت المتوسط معناه خسارة على المدى الطويل.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م ك</b><b class="sy lat">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الأخيرة اللي أنتجتها.</p><p class="sf"><b>بالتفصيل:</b> مشتقة التكلفة؛ في النموذج الخطي ثابتة وتساوي v، وفي النماذج غير الخطية بتتغير وبنحسبها بالاشتقاق.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">سعر البيع</b><b class="sy lat">p</b><span class="sen">Price per unit</span></div><p class="sp"><b>ببساطة:</b> السعر اللي بتبيع بيه.</p><p class="sf"><b>بالتفصيل:</b> بيتقارن بالتكلفة المتغيرة عشان نطلع هامش المساهمة، وبالتكلفة المتوسطة عشان نعرف إحنا كسبانين ولا لأ.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نفكّك التكلفة: الثابت والمتغير، ونحسب متوسط التكلفة، والتكلفة الحدية، ونقطة التعادل من نفس النموذج.</p>
 </article>
@@ -234,9 +238,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>محدد المصفوفة 2×2 = (القطر الرئيسي × نفسه) − (القطر الثانوي × نفسه)</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">a, d</b><span class="sar">القطر الرئيسي</span><span class="sen">Main diagonal elements</span></div><p class="sp"><b>ببساطة:</b> العنصرين اللي من فوق شمال لتحت يمين.</p><p class="sf"><b>بالتفصيل:</b> حاصل ضربهم بيتكتب الأول بإشارة موجبة، وهو أكبر جزء في قيمة المحدد.</p></li>
-<li class="sr"><div class="symh"><b class="sy">b, c</b><span class="sar">القطر الثانوي</span><span class="sen">Secondary diagonal elements</span></div><p class="sp"><b>ببساطة:</b> العنصرين التانيين في المصفوفة.</p><p class="sf"><b>بالتفصيل:</b> حاصل ضربهم بيتطرح من الأول، ولو اتبدلت الإشارة النتيجة كلها بتقلب.</p></li>
-<li class="sr"><div class="symh"><b class="sy">|A|</b><span class="sar">محدد المصفوفة</span><span class="sen">Determinant of matrix A</span></div><p class="sp"><b>ببساطة:</b> رقم واحد بيطلع من المصفوفة.</p><p class="sf"><b>بالتفصيل:</b> لو طلع صفر يبقى المصفوفة مفردة، مالهاش معكوس، وقاعدة كرامر مش هتنفع معاها.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا, د</b><b class="sy lat">a, d</b><span class="sar">القطر الرئيسي</span><span class="sen">Main diagonal elements</span></div><p class="sp"><b>ببساطة:</b> العنصرين اللي من فوق شمال لتحت يمين.</p><p class="sf"><b>بالتفصيل:</b> حاصل ضربهم بيتكتب الأول بإشارة موجبة، وهو أكبر جزء في قيمة المحدد.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ب, ك</b><b class="sy lat">b, c</b><span class="sar">القطر الثانوي</span><span class="sen">Secondary diagonal elements</span></div><p class="sp"><b>ببساطة:</b> العنصرين التانيين في المصفوفة.</p><p class="sf"><b>بالتفصيل:</b> حاصل ضربهم بيتطرح من الأول، ولو اتبدلت الإشارة النتيجة كلها بتقلب.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">محدد المصفوفة</b><b class="sy lat">|A|</b><span class="sen">Determinant of matrix A</span></div><p class="sp"><b>ببساطة:</b> رقم واحد بيطلع من المصفوفة.</p><p class="sf"><b>بالتفصيل:</b> لو طلع صفر يبقى المصفوفة مفردة، مالهاش معكوس، وقاعدة كرامر مش هتنفع معاها.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لأي مصفوفة 2×2، وقبل حساب معكوسها أو حل معادلتين كرامر.</p>
 </article>
@@ -245,9 +249,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>المحدد الثلاثي = أول عنصر × محدد الصفين اللي تحته من غير عموده − تاني عنصر × محدد الباقي من غير عموده + تالت عنصر × محدد الباقي من غير عموده</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">a₁, b₁, c₁</b><span class="sar">الصف الأول</span><span class="sen">First row</span></div><p class="sp"><b>ببساطة:</b> الصف اللي بنفك عليه.</p><p class="sf"><b>بالتفصيل:</b> إشاراتهم بتبادل موجب سالب موجب، والتبادل ده هو اللي بيمنع أشهر غلطة في فك المحددات.</p></li>
-<li class="sr"><div class="symh"><b class="sy">a₂, b₂, c₂</b><span class="sar">الصف الثاني</span><span class="sen">Second row</span></div><p class="sp"><b>ببساطة:</b> الصف اللي تحت الأول.</p><p class="sf"><b>بالتفصيل:</b> كل عنصر فيه بيتشال مع عموده وبنحسب محدد العنصرين الباقيين، وده اللي بنسميه المحدد الصغرى.</p></li>
-<li class="sr"><div class="symh"><b class="sy">a₃, b₃, c₃</b><span class="sar">الصف الثالث</span><span class="sen">Third row</span></div><p class="sp"><b>ببساطة:</b> آخر صف في المصفوفة.</p><p class="sf"><b>بالتفصيل:</b> نفس الطريقة: نشيل صف العنصر وعموده ونحسب محدد 2×2 من الأربعة الباقيين.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا₁, ب₁, ك₁</b><b class="sy lat">a₁, b₁, c₁</b><span class="sar">الصف الأول</span><span class="sen">First row</span></div><p class="sp"><b>ببساطة:</b> الصف اللي بنفك عليه.</p><p class="sf"><b>بالتفصيل:</b> إشاراتهم بتبادل موجب سالب موجب، والتبادل ده هو اللي بيمنع أشهر غلطة في فك المحددات.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا₂, ب₂, ك₂</b><b class="sy lat">a₂, b₂, c₂</b><span class="sar">الصف الثاني</span><span class="sen">Second row</span></div><p class="sp"><b>ببساطة:</b> الصف اللي تحت الأول.</p><p class="sf"><b>بالتفصيل:</b> كل عنصر فيه بيتشال مع عموده وبنحسب محدد العنصرين الباقيين، وده اللي بنسميه المحدد الصغرى.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا₃, ب₃, ك₃</b><b class="sy lat">a₃, b₃, c₃</b><span class="sar">الصف الثالث</span><span class="sen">Third row</span></div><p class="sp"><b>ببساطة:</b> آخر صف في المصفوفة.</p><p class="sf"><b>بالتفصيل:</b> نفس الطريقة: نشيل صف العنصر وعموده ونحسب محدد 2×2 من الأربعة الباقيين.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لمصفوفة 3×3، بالفك على الصف الأول أو بطريقة ساروس.</p>
 </article>
@@ -258,9 +262,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>x = محدد البسط بتاع x ÷ محدد المعاملات</div>
 <div>y = محدد البسط بتاع y ÷ محدد المعاملات</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">|A|</b><span class="sar">محدد المعاملات</span><span class="sen">Determinant of coefficients</span></div><p class="sp"><b>ببساطة:</b> محدد أرقام المتغيرات قبل أي تغيير.</p><p class="sf"><b>بالتفصيل:</b> لازم يطلع مش صفر؛ لو صفر يبقى النظام مالهوش حل وحيد، أو له عدد لا نهائي من الحلول.</p></li>
-<li class="sr"><div class="symh"><b class="sy">|A₁|</b><span class="sar">محدد x</span><span class="sen">Determinant for x</span></div><p class="sp"><b>ببساطة:</b> نفس المحدد بس بعد ما الثوابت تاخد مكان عمود x.</p><p class="sf"><b>بالتفصيل:</b> القسمة على |A| بتطلع قيمة x، ولو البسط صفر يبقى x = 0 مش معناها غلط.</p></li>
-<li class="sr"><div class="symh"><b class="sy">|A₂|</b><span class="sar">محدد y</span><span class="sen">Determinant for y</span></div><p class="sp"><b>ببساطة:</b> نفس المحدد بعد ما الثوابت تاخد مكان عمود y.</p><p class="sf"><b>بالتفصيل:</b> نفس الخطوة لـ x بس على العمود التاني، والنتيجة بتتقسم على نفس |A|.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">محدد المعاملات</b><b class="sy lat">|A|</b><span class="sen">Determinant of coefficients</span></div><p class="sp"><b>ببساطة:</b> محدد أرقام المتغيرات قبل أي تغيير.</p><p class="sf"><b>بالتفصيل:</b> لازم يطلع مش صفر؛ لو صفر يبقى النظام مالهوش حل وحيد، أو له عدد لا نهائي من الحلول.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">محدد x</b><b class="sy lat">|A₁|</b><span class="sen">Determinant for x</span></div><p class="sp"><b>ببساطة:</b> نفس المحدد بس بعد ما الثوابت تاخد مكان عمود x.</p><p class="sf"><b>بالتفصيل:</b> القسمة على |A| بتطلع قيمة x، ولو البسط صفر يبقى x = 0 مش معناها غلط.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">محدد y</b><b class="sy lat">|A₂|</b><span class="sen">Determinant for y</span></div><p class="sp"><b>ببساطة:</b> نفس المحدد بعد ما الثوابت تاخد مكان عمود y.</p><p class="sf"><b>بالتفصيل:</b> نفس الخطوة لـ x بس على العمود التاني، والنتيجة بتتقسم على نفس |A|.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لحل معادلتين خطيتين في مجهولين، بشرط |A| ≠ 0.</p>
 </article>
@@ -269,9 +273,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>مساحة المثلث = نصف × القيمة المطلقة لـ [أول إحداثي × (تاني إحداثي − تالت إحداثي) + تاني إحداثي × (تالت إحداثي − أول إحداثي) + تالت إحداثي × (أول إحداثي − تاني إحداثي)]</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">(x₁,y₁)</b><span class="sar">الرأس الأول</span><span class="sen">First vertex</span></div><p class="sp"><b>ببساطة:</b> أول نقطة من رؤوس المثلث.</p><p class="sf"><b>بالتفصيل:</b> الترتيب مش مهم طول ما بتلف على الرؤوس في نفس الاتجاه، لأن اللف العكسي بيطلع مساحة بالسالب.</p></li>
-<li class="sr"><div class="symh"><b class="sy">(x₂,y₂)</b><span class="sar">الرأس الثاني</span><span class="sen">Second vertex</span></div><p class="sp"><b>ببساطة:</b> تاني رأس في اللفة.</p><p class="sf"><b>بالتفصيل:</b> لو النقط التلاتة على خط واحد المساحة بتطلع صفر، وده أسرع اختبار لاستقامة النقط.</p></li>
-<li class="sr"><div class="symh"><b class="sy">(x₃,y₃)</b><span class="sar">الرأس الثالث</span><span class="sen">Third vertex</span></div><p class="sp"><b>ببساطة:</b> آخر رأس في اللفة.</p><p class="sf"><b>بالتفصيل:</b> بعد الحساب بناخد القيمة المطلقة، لأن المساحة في الهندسة مالهاش سالب.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">(كس₁,ي₁)</b><b class="sy lat">(x₁,y₁)</b><span class="sar">الرأس الأول</span><span class="sen">First vertex</span></div><p class="sp"><b>ببساطة:</b> أول نقطة من رؤوس المثلث.</p><p class="sf"><b>بالتفصيل:</b> الترتيب مش مهم طول ما بتلف على الرؤوس في نفس الاتجاه، لأن اللف العكسي بيطلع مساحة بالسالب.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">(كس₂,ي₂)</b><b class="sy lat">(x₂,y₂)</b><span class="sar">الرأس الثاني</span><span class="sen">Second vertex</span></div><p class="sp"><b>ببساطة:</b> تاني رأس في اللفة.</p><p class="sf"><b>بالتفصيل:</b> لو النقط التلاتة على خط واحد المساحة بتطلع صفر، وده أسرع اختبار لاستقامة النقط.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">(كس₃,ي₃)</b><b class="sy lat">(x₃,y₃)</b><span class="sar">الرأس الثالث</span><span class="sen">Third vertex</span></div><p class="sp"><b>ببساطة:</b> آخر رأس في اللفة.</p><p class="sf"><b>بالتفصيل:</b> بعد الحساب بناخد القيمة المطلقة، لأن المساحة في الهندسة مالهاش سالب.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لحساب مساحة مثلث من إحداثيات رؤوسه، أو اختبار استقامة ثلاث نقاط (المساحة = 0).</p>
 </article>
@@ -280,8 +284,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>المحدد = مجموع [إشارة العنصر × العنصر × المحدد الصغرى بتاعه] على أي صف أو عمود</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">M_ij</b><span class="sar">المحدد الصغرى</span><span class="sen">Minor of element ij</span></div><p class="sp"><b>ببساطة:</b> المحدد اللي بيفضل بعد ما نشيل صف العنصر وعموده.</p><p class="sf"><b>بالتفصيل:</b> بنحسبه لكل عنصر في الصف اللي بنفك عليه، وحجمه أصغر بواحد من المحدد الأصلي.</p></li>
-<li class="sr"><div class="symh"><b class="sy">(−1)^(i+j)</b><span class="sar">إشارة العنصر</span><span class="sen">Sign of element ij</span></div><p class="sp"><b>ببساطة:</b> موجب ولا سالب حسب مكان العنصر.</p><p class="sf"><b>بالتفصيل:</b> بتتبادل زي الشطرنج، ولو نسيتها المحدد بيطلع بإشارة مقلوبة والنتيجة كلها غلط.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م_إ ج</b><b class="sy lat">M_ij</b><span class="sar">المحدد الصغرى</span><span class="sen">Minor of element ij</span></div><p class="sp"><b>ببساطة:</b> المحدد اللي بيفضل بعد ما نشيل صف العنصر وعموده.</p><p class="sf"><b>بالتفصيل:</b> بنحسبه لكل عنصر في الصف اللي بنفك عليه، وحجمه أصغر بواحد من المحدد الأصلي.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">(−1)^(إ+ج)</b><b class="sy lat">(−1)^(i+j)</b><span class="sar">إشارة العنصر</span><span class="sen">Sign of element ij</span></div><p class="sp"><b>ببساطة:</b> موجب ولا سالب حسب مكان العنصر.</p><p class="sf"><b>بالتفصيل:</b> بتتبادل زي الشطرنج، ولو نسيتها المحدد بيطلع بإشارة مقلوبة والنتيجة كلها غلط.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما يكون في صف أو عمود فيه أصفار، فالفك عليه يوفّر حساب.</p>
 </article>
@@ -292,9 +296,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>المرافق = إشارة العنصر × المحدد الصغرى بتاعه</div>
 <div>معكوس المصفوفة = مصفوفة المرافقات المدورة ÷ محدد المصفوفة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">M_ij</b><span class="sar">المحدد الصغرى</span><span class="sen">Minor</span></div><p class="sp"><b>ببساطة:</b> المحدد الباقي بعد حذف الصف والعمود.</p><p class="sf"><b>بالتفصيل:</b> خطوة أولى قبل المرافق، وبتتحسب لكل عنصر في المصفوفة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">C_ij</b><span class="sar">المرافق</span><span class="sen">Cofactor</span></div><p class="sp"><b>ببساطة:</b> المحدد الصغرى بإشارته.</p><p class="sf"><b>بالتفصيل:</b> المرافقات بتتجمع في مصفوفة، وبعد تدويرها والقسمة على المحدد بنطلع المعكوس.</p></li>
-<li class="sr"><div class="symh"><b class="sy">|A|</b><span class="sar">محدد المصفوفة</span><span class="sen">Determinant</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي بنقسم عليه في المعكوس.</p><p class="sf"><b>بالتفصيل:</b> لو صفر يبقى المعكوس مش موجود خالص، وده معنى إن المصفوفة مفردة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م_إ ج</b><b class="sy lat">M_ij</b><span class="sar">المحدد الصغرى</span><span class="sen">Minor</span></div><p class="sp"><b>ببساطة:</b> المحدد الباقي بعد حذف الصف والعمود.</p><p class="sf"><b>بالتفصيل:</b> خطوة أولى قبل المرافق، وبتتحسب لكل عنصر في المصفوفة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ك_إ ج</b><b class="sy lat">C_ij</b><span class="sar">المرافق</span><span class="sen">Cofactor</span></div><p class="sp"><b>ببساطة:</b> المحدد الصغرى بإشارته.</p><p class="sf"><b>بالتفصيل:</b> المرافقات بتتجمع في مصفوفة، وبعد تدويرها والقسمة على المحدد بنطلع المعكوس.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">محدد المصفوفة</b><b class="sy lat">|A|</b><span class="sen">Determinant</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي بنقسم عليه في المعكوس.</p><p class="sf"><b>بالتفصيل:</b> لو صفر يبقى المعكوس مش موجود خالص، وده معنى إن المصفوفة مفردة.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> قبل حساب معكوس مصفوفة، أو فك محدد كبير.</p>
 </article>
@@ -303,8 +307,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>المحدد = مجموع الثلاثة القطرية الموجبة − مجموع الثلاثة القطرية السالبة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">الحدود الموجبة</b><span class="sar">القطر الرئيسي والقطرين الموازيين له</span><span class="sen">Positive terms</span></div><p class="sp"><b>ببساطة:</b> ثلاث ضربات بتروح من فوق لتحت.</p><p class="sf"><b>بالتفصيل:</b> بتتجمع بإشارة موجبة، وبتتكتب الأول عشان متتلخبطش مع اللي بعدها.</p></li>
-<li class="sr"><div class="symh"><b class="sy">الحدود السالبة</b><span class="sar">القطر الثانوي والقطرين الموازيين له</span><span class="sen">Negative terms</span></div><p class="sp"><b>ببساطة:</b> ثلاث ضربات في الاتجاه التاني من تحت لفوق.</p><p class="sf"><b>بالتفصيل:</b> بتتطرح، ولو اتبدلت الإشارة بينهم الناتج بيطلع غلط حتى لو الضرب صح.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">القطر الرئيسي والقطرين الموازيين له</b><b class="sy lat">الحدود الموجبة</b><span class="sen">Positive terms</span></div><p class="sp"><b>ببساطة:</b> ثلاث ضربات بتروح من فوق لتحت.</p><p class="sf"><b>بالتفصيل:</b> بتتجمع بإشارة موجبة، وبتتكتب الأول عشان متتلخبطش مع اللي بعدها.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">القطر الثانوي والقطرين الموازيين له</b><b class="sy lat">الحدود السالبة</b><span class="sen">Negative terms</span></div><p class="sp"><b>ببساطة:</b> ثلاث ضربات في الاتجاه التاني من تحت لفوق.</p><p class="sf"><b>بالتفصيل:</b> بتتطرح، ولو اتبدلت الإشارة بينهم الناتج بيطلع غلط حتى لو الضرب صح.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> طريقة سريعة للمحددة 3×3 من غير فك بالمرافقات.</p>
 </article>
@@ -313,8 +317,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>المجهول رقم j = محدد البسط بتاع j ÷ محدد المعاملات</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">|A|</b><span class="sar">محدد المعاملات</span><span class="sen">Determinant of coefficients</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي بيتقسم عليه كل المجاهيل.</p><p class="sf"><b>بالتفصيل:</b> نفس المقام لكل المجاهيل، وعشان كده بنحسبه مرة واحدة بس.</p></li>
-<li class="sr"><div class="symh"><b class="sy">|A_j|</b><span class="sar">محدد المجهول</span><span class="sen">Determinant of the j-th unknown</span></div><p class="sp"><b>ببساطة:</b> المحدد بعد استبدال عمود المجهول بعمود الثوابت.</p><p class="sf"><b>بالتفصيل:</b> بتتكرر العملية لكل مجهول: مرة لـ x ومرة لـ y ومرة لـ z لو النظام ثلاثي.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">محدد المعاملات</b><b class="sy lat">|A|</b><span class="sen">Determinant of coefficients</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي بيتقسم عليه كل المجاهيل.</p><p class="sf"><b>بالتفصيل:</b> نفس المقام لكل المجاهيل، وعشان كده بنحسبه مرة واحدة بس.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">|ا_ج|</b><b class="sy lat">|A_j|</b><span class="sar">محدد المجهول</span><span class="sen">Determinant of the j-th unknown</span></div><p class="sp"><b>ببساطة:</b> المحدد بعد استبدال عمود المجهول بعمود الثوابت.</p><p class="sf"><b>بالتفصيل:</b> بتتكرر العملية لكل مجهول: مرة لـ x ومرة لـ y ومرة لـ z لو النظام ثلاثي.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> حل منظومة n معادلة في n مجهول لما |A| ≠ 0.</p>
 </article>
@@ -325,8 +329,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>مساحة المثلث = نصف × القيمة المطلقة لمحدد الرؤوس</div>
 <div>النقط على خط واحد لما المحدد = صفر</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">المحدد</b><span class="sar">مصفوفة الإحداثيات</span><span class="sen">Determinant of vertices matrix</span></div><p class="sp"><b>ببساطة:</b> مصفوفة 3×3 فيها x و y لكل نقطة والعمود الثالث كله واحدات.</p><p class="sf"><b>بالتفصيل:</b> المحدد بتاعها بيساوي ضعف المساحة، عشان كده بنقسم على 2.</p></li>
-<li class="sr"><div class="symh"><b class="sy">المساحة</b><span class="sar">مساحة المثلث</span><span class="sen">Area of triangle</span></div><p class="sp"><b>ببساطة:</b> دايماً موجبة بعد القيمة المطلقة.</p><p class="sf"><b>بالتفصيل:</b> لو طلعت صفر يبقى النقط على خط واحد، وده اختبار استقامة أسرع من حساب الميل.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مصفوفة الإحداثيات</b><b class="sy lat">المحدد</b><span class="sen">Determinant of vertices matrix</span></div><p class="sp"><b>ببساطة:</b> مصفوفة 3×3 فيها x و y لكل نقطة والعمود الثالث كله واحدات.</p><p class="sf"><b>بالتفصيل:</b> المحدد بتاعها بيساوي ضعف المساحة، عشان كده بنقسم على 2.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مساحة المثلث</b><b class="sy lat">المساحة</b><span class="sen">Area of triangle</span></div><p class="sp"><b>ببساطة:</b> دايماً موجبة بعد القيمة المطلقة.</p><p class="sf"><b>بالتفصيل:</b> لو طلعت صفر يبقى النقط على خط واحد، وده اختبار استقامة أسرع من حساب الميل.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نسأل: هل النقط على خط واحد؟ أو مساحة مثلث.</p>
 </article>
@@ -339,9 +343,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>صف كله أصفار معناها المحدد صفر</div>
 <div>تبديل صفين بيغيّر إشارة المحدد</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">Aᵀ</b><span class="sar">المدور</span><span class="sen">Transpose of A</span></div><p class="sp"><b>ببساطة:</b> المصفوفة اللي صفوفها بقت أعمدة.</p><p class="sf"><b>بالتفصيل:</b> محدد المدور نفس محدد الأصل، فمش محتاج تحسبه تاني لو شفته في السؤال.</p></li>
-<li class="sr"><div class="symh"><b class="sy">تبديل صفين</b><span class="sar">تبديل صفين</span><span class="sen">Row swap</span></div><p class="sp"><b>ببساطة:</b> عملية تبديل مكان صفين.</p><p class="sf"><b>بالتفصيل:</b> مرة واحدة بتقلب الإشارة، ومرتين بترجع زي الأول؛ بتستخدمها في تبسيط الحساب.</p></li>
-<li class="sr"><div class="symh"><b class="sy">|A|</b><span class="sar">محدد المصفوفة</span><span class="sen">Determinant</span></div><p class="sp"><b>ببساطة:</b> رقم المصفوفة.</p><p class="sf"><b>بالتفصيل:</b> لو شفت صف أصفار أو صفين متساويين اعرف على طول إن المحدد صفر من غير أي حساب.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">المدور</b><b class="sy lat">Aᵀ</b><span class="sen">Transpose of A</span></div><p class="sp"><b>ببساطة:</b> المصفوفة اللي صفوفها بقت أعمدة.</p><p class="sf"><b>بالتفصيل:</b> محدد المدور نفس محدد الأصل، فمش محتاج تحسبه تاني لو شفته في السؤال.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">تبديل صفين</b><b class="sy lat">تبديل صفين</b><span class="sen">Row swap</span></div><p class="sp"><b>ببساطة:</b> عملية تبديل مكان صفين.</p><p class="sf"><b>بالتفصيل:</b> مرة واحدة بتقلب الإشارة، ومرتين بترجع زي الأول؛ بتستخدمها في تبسيط الحساب.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">محدد المصفوفة</b><b class="sy lat">|A|</b><span class="sen">Determinant</span></div><p class="sp"><b>ببساطة:</b> رقم المصفوفة.</p><p class="sf"><b>بالتفصيل:</b> لو شفت صف أصفار أو صفين متساويين اعرف على طول إن المحدد صفر من غير أي حساب.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> تختصر الحساب: متحسبش محدد المدور من الأول، ولو شفت صف أصفار اعرف على طول إن المحدد صفر.</p>
 </article>
@@ -356,9 +360,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>محدد حاصل ضرب مصفوفتين = محدد الأولى × محدد التانية</div>
 <div>محدد معكوس المصفوفة = واحد ÷ محدد المصفوفة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">k</b><span class="sar">عدد ثابت</span><span class="sen">Scalar constant</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي بنضرب فيه صف كامل.</p><p class="sf"><b>بالتفصيل:</b> بيطلع بره المحدد مضروب في النتيجة، والخواص دي بتخليك تحسب أسرع من الفك الكامل.</p></li>
-<li class="sr"><div class="symh"><b class="sy">مضاعف صف</b><span class="sar">مضاعف صف</span><span class="sen">Multiple of a row</span></div><p class="sp"><b>ببساطة:</b> عدد ثابت × صف كامل.</p><p class="sf"><b>بالتفصيل:</b> إضافته على صف تاني مش بتغير المحدد، وهي أشهر عملية تبسيط في المحددات.</p></li>
-<li class="sr"><div class="symh"><b class="sy">A·B</b><span class="sar">حاصل ضرب مصفوفتين</span><span class="sen">Product of two matrices</span></div><p class="sp"><b>ببساطة:</b> مصفوفتين مربعتين بنفس الحجم.</p><p class="sf"><b>بالتفصيل:</b> محدد الضرب = ضرب المحددين، فمش لازم تضرب المصفوفتين الكبار الأول.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">عدد ثابت</b><b class="sy lat">k</b><span class="sen">Scalar constant</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي بنضرب فيه صف كامل.</p><p class="sf"><b>بالتفصيل:</b> بيطلع بره المحدد مضروب في النتيجة، والخواص دي بتخليك تحسب أسرع من الفك الكامل.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مضاعف صف</b><b class="sy lat">مضاعف صف</b><span class="sen">Multiple of a row</span></div><p class="sp"><b>ببساطة:</b> عدد ثابت × صف كامل.</p><p class="sf"><b>بالتفصيل:</b> إضافته على صف تاني مش بتغير المحدد، وهي أشهر عملية تبسيط في المحددات.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا·ب</b><b class="sy lat">A·B</b><span class="sar">حاصل ضرب مصفوفتين</span><span class="sen">Product of two matrices</span></div><p class="sp"><b>ببساطة:</b> مصفوفتين مربعتين بنفس الحجم.</p><p class="sf"><b>بالتفصيل:</b> محدد الضرب = ضرب المحددين، فمش لازم تضرب المصفوفتين الكبار الأول.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما السؤال يطلب استخدام الخواص بدل الحساب الكامل، أو للتحقق من صحة محدد حسبته.</p>
 </article>
@@ -371,10 +375,10 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الحد رقم n = الحد الأول + (رقم الحد − 1) × الفرق الثابت</div>
 <div>الفرق الثابت = تاني حد − أول حد</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">a₁</b><span class="sar">الحد الأول</span><span class="sen">First term</span></div><p class="sp"><b>ببساطة:</b> أول رقم في المتوالية.</p><p class="sf"><b>بالتفصيل:</b> نقطة البداية اللي كل الحدود بتتبني عليها، ولو غلط فيها كل المتوالية بتطلع غلط.</p></li>
-<li class="sr"><div class="symh"><b class="sy">d</b><span class="sar">الفرق الثابت</span><span class="sen">Common difference</span></div><p class="sp"><b>ببساطة:</b> قد إيه بنزيد كل مرة.</p><p class="sf"><b>بالتفصيل:</b> ثابت في المتوالية العددية؛ بنجيبه بطرح أي حد من اللي بعده، ولو طلع سالب يبقى المتوالية بتنقص.</p></li>
-<li class="sr"><div class="symh"><b class="sy">n</b><span class="sar">رقم الحد</span><span class="sen">Term number</span></div><p class="sp"><b>ببساطة:</b> عايز الحد رقم كام.</p><p class="sf"><b>بالتفصيل:</b> بيدخل في الصيغة ناقص واحد لأن أول حد مش متزود عليه حاجة، وده أشهر غلط في المسائل.</p></li>
-<li class="sr"><div class="symh"><b class="sy">aₙ</b><span class="sar">الحد رقم n</span><span class="sen">n-th term</span></div><p class="sp"><b>ببساطة:</b> قيمة الحد اللي عند الرقم ده.</p><p class="sf"><b>بالتفصيل:</b> بنحسبه من الحد الأول والفرق ورقم الحد، ومش محتاج تحسب كل الحدود اللي قبله.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الحد الأول</b><b class="sy lat">a₁</b><span class="sen">First term</span></div><p class="sp"><b>ببساطة:</b> أول رقم في المتوالية.</p><p class="sf"><b>بالتفصيل:</b> نقطة البداية اللي كل الحدود بتتبني عليها، ولو غلط فيها كل المتوالية بتطلع غلط.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الفرق الثابت</b><b class="sy lat">d</b><span class="sen">Common difference</span></div><p class="sp"><b>ببساطة:</b> قد إيه بنزيد كل مرة.</p><p class="sf"><b>بالتفصيل:</b> ثابت في المتوالية العددية؛ بنجيبه بطرح أي حد من اللي بعده، ولو طلع سالب يبقى المتوالية بتنقص.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">رقم الحد</b><b class="sy lat">n</b><span class="sen">Term number</span></div><p class="sp"><b>ببساطة:</b> عايز الحد رقم كام.</p><p class="sf"><b>بالتفصيل:</b> بيدخل في الصيغة ناقص واحد لأن أول حد مش متزود عليه حاجة، وده أشهر غلط في المسائل.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الحد رقم n</b><b class="sy lat">aₙ</b><span class="sen">n-th term</span></div><p class="sp"><b>ببساطة:</b> قيمة الحد اللي عند الرقم ده.</p><p class="sf"><b>بالتفصيل:</b> بنحسبه من الحد الأول والفرق ورقم الحد، ومش محتاج تحسب كل الحدود اللي قبله.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما الزيادة ثابتة كل مرة (مرتب ثابت الزيادة، إنتاج بيزيد بمقدار ثابت).</p>
 </article>
@@ -385,8 +389,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>مجموع أول n حد = (عدد الحدود ÷ 2) × (الحد الأول + الحد الأخير)</div>
 <div>مجموع أول n حد = (عدد الحدود ÷ 2) × [2 × الحد الأول + (عدد الحدود − 1) × الفرق]</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">Sₙ</b><span class="sar">مجموع أول n حد</span><span class="sen">Sum of first n terms</span></div><p class="sp"><b>ببساطة:</b> مجموع الحدود من الأول للحد رقم n.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم في تجميع دفعات أو مبيعات فترة كاملة، والصيغة التانية بتشتغل من غير ما تعرف الحد الأخير.</p></li>
-<li class="sr"><div class="symh"><b class="sy">aₙ</b><span class="sar">الحد الأخير</span><span class="sen">Last term</span></div><p class="sp"><b>ببساطة:</b> قيمة آخر حد في المجموع.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم في الصيغة الأولى بس؛ لو مش معاك، احسبه من صيغة الحد العام الأول أو استخدم الصيغة التانية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مجموع أول n حد</b><b class="sy lat">Sₙ</b><span class="sen">Sum of first n terms</span></div><p class="sp"><b>ببساطة:</b> مجموع الحدود من الأول للحد رقم n.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم في تجميع دفعات أو مبيعات فترة كاملة، والصيغة التانية بتشتغل من غير ما تعرف الحد الأخير.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الحد الأخير</b><b class="sy lat">aₙ</b><span class="sen">Last term</span></div><p class="sp"><b>ببساطة:</b> قيمة آخر حد في المجموع.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم في الصيغة الأولى بس؛ لو مش معاك، احسبه من صيغة الحد العام الأول أو استخدم الصيغة التانية.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نجمع دفعات أو مبيعات فترة كاملة.</p>
 </article>
@@ -397,9 +401,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الحد رقم n = الحد الأول × النسبة الثابتة^(رقم الحد − 1)</div>
 <div>النسبة الثابتة = تاني حد ÷ أول حد</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">r</b><span class="sar">النسبة الثابتة</span><span class="sen">Common ratio</span></div><p class="sp"><b>ببساطة:</b> كل حد بيتضرب في كام عشان نجيب اللي بعده.</p><p class="sf"><b>بالتفصيل:</b> بتطلع من قسمة أي حد على اللي قبله؛ أكبر من 1 نمو، وأقل من 1 تناقص، وسالبة بتقلب الإشارة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">a₁</b><span class="sar">الحد الأول</span><span class="sen">First term</span></div><p class="sp"><b>ببساطة:</b> أول رقم في المتوالية الهندسية.</p><p class="sf"><b>بالتفصيل:</b> بيتضرب في النسبة مرفوعة لأس عدد المرات، عشان كده النمو هنا ضرب مش جمع.</p></li>
-<li class="sr"><div class="symh"><b class="sy">n</b><span class="sar">رقم الحد</span><span class="sen">Term number</span></div><p class="sp"><b>ببساطة:</b> رقم الحد اللي عايزه.</p><p class="sf"><b>بالتفصيل:</b> الأس بيبقى n − 1 لأن الحد الأول مش متضروب في النسبة خالص.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">النسبة الثابتة</b><b class="sy lat">r</b><span class="sen">Common ratio</span></div><p class="sp"><b>ببساطة:</b> كل حد بيتضرب في كام عشان نجيب اللي بعده.</p><p class="sf"><b>بالتفصيل:</b> بتطلع من قسمة أي حد على اللي قبله؛ أكبر من 1 نمو، وأقل من 1 تناقص، وسالبة بتقلب الإشارة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الحد الأول</b><b class="sy lat">a₁</b><span class="sen">First term</span></div><p class="sp"><b>ببساطة:</b> أول رقم في المتوالية الهندسية.</p><p class="sf"><b>بالتفصيل:</b> بيتضرب في النسبة مرفوعة لأس عدد المرات، عشان كده النمو هنا ضرب مش جمع.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">رقم الحد</b><b class="sy lat">n</b><span class="sen">Term number</span></div><p class="sp"><b>ببساطة:</b> رقم الحد اللي عايزه.</p><p class="sf"><b>بالتفصيل:</b> الأس بيبقى n − 1 لأن الحد الأول مش متضروب في النسبة خالص.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما النمو نسبي: إهلاك بنسبة، نمو سكاني، فوائد مركبة.</p>
 </article>
@@ -408,8 +412,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>مجموع عدد لا نهائي من الحدود = الحد الأول ÷ (1 − النسبة الثابتة) بشرط إن النسبة المطلقة أصغر من واحد</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">|r| &lt; 1</b><span class="sar">شرط التقارب</span><span class="sen">Convergence condition</span></div><p class="sp"><b>ببساطة:</b> شرط إن النسبة تكون بين سالب واحد وواحد.</p><p class="sf"><b>بالتفصيل:</b> لو الشرط اتحقق المجموع بيقرب من رقم ثابت؛ لو النسبة أكبر من واحد المجموع بيكبر بلا حدود والصيغة مش صحيحة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">S∞</b><span class="sar">مجموع لا نهائي</span><span class="sen">Sum to infinity</span></div><p class="sp"><b>ببساطة:</b> مجموع كل الحدود مهما كانت كتير.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم في الإهلاك بنسبة ثابتة على مدى طويل، لأن الباقي بيصغر لدرجة إنه مبيأثرش.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">شرط التقارب</b><b class="sy lat">|r| &lt; 1</b><span class="sen">Convergence condition</span></div><p class="sp"><b>ببساطة:</b> شرط إن النسبة تكون بين سالب واحد وواحد.</p><p class="sf"><b>بالتفصيل:</b> لو الشرط اتحقق المجموع بيقرب من رقم ثابت؛ لو النسبة أكبر من واحد المجموع بيكبر بلا حدود والصيغة مش صحيحة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مجموع لا نهائي</b><b class="sy lat">S∞</b><span class="sen">Sum to infinity</span></div><p class="sp"><b>ببساطة:</b> مجموع كل الحدود مهما كانت كتير.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم في الإهلاك بنسبة ثابتة على مدى طويل، لأن الباقي بيصغر لدرجة إنه مبيأثرش.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما المجموع بيقرب من قيمة ثابتة (إهلاك بنسبة ثابتة على مدى طويل).</p>
 </article>
@@ -420,8 +424,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>قيمة الإهلاك في السنة رقم n = القيمة الأولى × معامل البقاء^(n − 1)</div>
 <div>قيمة الأصل بعد n سنة = قيمة الأصل × (1 − نسبة الإهلاك)^n</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">r</b><span class="sar">معامل البقاء</span><span class="sen">Survival factor</span></div><p class="sp"><b>ببساطة:</b> واحد ناقص نسبة الإهلاك: الجزء اللي فاضل من قيمة الأصل.</p><p class="sf"><b>بالتفصيل:</b> لو الإهلاك 20% في السنة، معامل البقاء 80%؛ وبنضرب فيه كل سنة عشان نطلع القيمة الباقية.</p></li>
-<li class="sr"><div class="symh"><b class="sy">n</b><span class="sar">عدد السنوات</span><span class="sen">Number of years</span></div><p class="sp"><b>ببساطة:</b> عدد السنين اللي عدت.</p><p class="sf"><b>بالتفصيل:</b> بيدخل كأس، وعشان كده الإهلاك في أول سنة بيبقى أكبر من السنة اللي بعدها بنفس النسبة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">معامل البقاء</b><b class="sy lat">r</b><span class="sen">Survival factor</span></div><p class="sp"><b>ببساطة:</b> واحد ناقص نسبة الإهلاك: الجزء اللي فاضل من قيمة الأصل.</p><p class="sf"><b>بالتفصيل:</b> لو الإهلاك 20% في السنة، معامل البقاء 80%؛ وبنضرب فيه كل سنة عشان نطلع القيمة الباقية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">عدد السنوات</b><b class="sy lat">n</b><span class="sen">Number of years</span></div><p class="sp"><b>ببساطة:</b> عدد السنين اللي عدت.</p><p class="sf"><b>بالتفصيل:</b> بيدخل كأس، وعشان كده الإهلاك في أول سنة بيبقى أكبر من السنة اللي بعدها بنفس النسبة.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> إهلاك آلات، قيمة أصل بعد سنوات، دفعات متزايدة.</p>
 </article>
@@ -431,8 +435,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>المتتالية ترتيب حدود، والمتسلسلة مجموع الحدود</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">الحد العام</b><span class="sar">الحد العام</span><span class="sen">General term</span></div><p class="sp"><b>ببساطة:</b> الصيغة اللي بتطلع أي حد من رقمه.</p><p class="sf"><b>بالتفصيل:</b> لو السؤال عايز حد معين استخدم الحد العام، ومتحسبش الحدود اللي قبله واحد واحد.</p></li>
-<li class="sr"><div class="symh"><b class="sy">المتسلسلة</b><span class="sar">المتسلسلة</span><span class="sen">Series</span></div><p class="sp"><b>ببساطة:</b> مجموع الحدود نفسها.</p><p class="sf"><b>بالتفصيل:</b> لو السؤال فيه كلمة مجموع أو إجمالي يبقى متسلسلة، وده الفرق الأساسي بين نوعي المسائل.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الحد العام</b><b class="sy lat">الحد العام</b><span class="sen">General term</span></div><p class="sp"><b>ببساطة:</b> الصيغة اللي بتطلع أي حد من رقمه.</p><p class="sf"><b>بالتفصيل:</b> لو السؤال عايز حد معين استخدم الحد العام، ومتحسبش الحدود اللي قبله واحد واحد.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">المتسلسلة</b><b class="sy lat">المتسلسلة</b><span class="sen">Series</span></div><p class="sp"><b>ببساطة:</b> مجموع الحدود نفسها.</p><p class="sf"><b>بالتفصيل:</b> لو السؤال فيه كلمة مجموع أو إجمالي يبقى متسلسلة، وده الفرق الأساسي بين نوعي المسائل.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> للفرق بين السؤالين: عايز حد معين ولا مجموع؟</p>
 </article>
@@ -443,8 +447,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الحد رقم n = الحد الأول + (n − 1) × الفرق</div>
 <div>مجموع أول n حد = (n ÷ 2) × (الحد الأول + الحد الأخير)</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">n</b><span class="sar">عدد الحدود</span><span class="sen">Number of terms</span></div><p class="sp"><b>ببساطة:</b> كام حد في المسألة.</p><p class="sf"><b>بالتفصيل:</b> بيتحدد من المعطيات الكلامية زي «لمدة 10 شهور» أو «من سنة 2020 لـ 2030».</p></li>
-<li class="sr"><div class="symh"><b class="sy">d</b><span class="sar">الفرق</span><span class="sen">Common difference</span></div><p class="sp"><b>ببساطة:</b> الزيادة الثابتة كل مرة.</p><p class="sf"><b>بالتفصيل:</b> لو المسألة قالت الزيادة 50 جنيه كل شهر يبقى d = 50، ومتخلطش بينها وبين النسبة في الهندسية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">عدد الحدود</b><b class="sy lat">n</b><span class="sen">Number of terms</span></div><p class="sp"><b>ببساطة:</b> كام حد في المسألة.</p><p class="sf"><b>بالتفصيل:</b> بيتحدد من المعطيات الكلامية زي «لمدة 10 شهور» أو «من سنة 2020 لـ 2030».</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الفرق</b><b class="sy lat">d</b><span class="sen">Common difference</span></div><p class="sp"><b>ببساطة:</b> الزيادة الثابتة كل مرة.</p><p class="sf"><b>بالتفصيل:</b> لو المسألة قالت الزيادة 50 جنيه كل شهر يبقى d = 50، ومتخلطش بينها وبين النسبة في الهندسية.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> تمارين الكتاب: إيجاد حد أو مجموع من معطيات كلامية.</p>
 </article>
@@ -455,8 +459,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الحد رقم n = الحد الأول × النسبة^(n − 1)</div>
 <div>مجموع أول n حد = الحد الأول × (النسبة^n − 1) ÷ (النسبة − 1)</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">r ≠ 1</b><span class="sar">شرط الصيغة</span><span class="sen">Ratio not equal to one</span></div><p class="sp"><b>ببساطة:</b> شرط إن النسبة متساويش واحد.</p><p class="sf"><b>بالتفصيل:</b> لو النسبة = 1 كل الحدود متساوية والمجموع = الحد × العدد؛ الصيغة نفسها بتبقى قسمة على صفر.</p></li>
-<li class="sr"><div class="symh"><b class="sy">Sₙ</b><span class="sar">مجموع أول n حد</span><span class="sen">Sum of first n terms</span></div><p class="sp"><b>ببساطة:</b> مجموع المتوالية الهندسية.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم لما المبيعات تزيد بنسبة ثابتة كل سنة، أو قيمة أصل تقل بنسبة كل سنة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">شرط الصيغة</b><b class="sy lat">r ≠ 1</b><span class="sen">Ratio not equal to one</span></div><p class="sp"><b>ببساطة:</b> شرط إن النسبة متساويش واحد.</p><p class="sf"><b>بالتفصيل:</b> لو النسبة = 1 كل الحدود متساوية والمجموع = الحد × العدد؛ الصيغة نفسها بتبقى قسمة على صفر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مجموع أول n حد</b><b class="sy lat">Sₙ</b><span class="sen">Sum of first n terms</span></div><p class="sp"><b>ببساطة:</b> مجموع المتوالية الهندسية.</p><p class="sf"><b>بالتفصيل:</b> بيستخدم لما المبيعات تزيد بنسبة ثابتة كل سنة، أو قيمة أصل تقل بنسبة كل سنة.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> نمو بنسبة ثابتة: مبيعات بتزيد 10% كل سنة، قيمة بتقل بنسبة.</p>
 </article>
@@ -467,8 +471,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الدفعة الأخيرة = الباقي من المبلغ</div>
 <div>مجموع الدفعات = مبلغ الدين كله</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">الدفعة</b><span class="sar">الدفعة</span><span class="sen">Installment</span></div><p class="sp"><b>ببساطة:</b> المبلغ اللي بيتدفع كل شهر.</p><p class="sf"><b>بالتفصيل:</b> لو بتزيد بمقدار ثابت يبقى متوالية عددية، ولو بتزيد بنسبة يبقى هندسية؛ ونوع الزيادة هو اللي يحدد الصيغة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">الباقي</b><span class="sar">الباقي</span><span class="sen">Remaining balance</span></div><p class="sp"><b>ببساطة:</b> اللي فاضل من الدين بعد الدفعات.</p><p class="sf"><b>بالتفصيل:</b> بيتحسب بطرح مجموع الدفعات من الدين، والدفعة الأخيرة بتتظبط على الباقي عشان المبلغ يقفل بالظبط.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الدفعة</b><b class="sy lat">الدفعة</b><span class="sen">Installment</span></div><p class="sp"><b>ببساطة:</b> المبلغ اللي بيتدفع كل شهر.</p><p class="sf"><b>بالتفصيل:</b> لو بتزيد بمقدار ثابت يبقى متوالية عددية، ولو بتزيد بنسبة يبقى هندسية؛ ونوع الزيادة هو اللي يحدد الصيغة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الباقي</b><b class="sy lat">الباقي</b><span class="sen">Remaining balance</span></div><p class="sp"><b>ببساطة:</b> اللي فاضل من الدين بعد الدفعات.</p><p class="sf"><b>بالتفصيل:</b> بيتحسب بطرح مجموع الدفعات من الدين، والدفعة الأخيرة بتتظبط على الباقي عشان المبلغ يقفل بالظبط.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> أقساط بتزيد كل شهر، أو دين بيسدد على دفعات.</p>
 </article>
@@ -477,9 +481,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>عدد السكان بعد n سنة = العدد الابتدائي × (1 + معدل النمو)^n</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">P₀</b><span class="sar">العدد الابتدائي</span><span class="sen">Initial population</span></div><p class="sp"><b>ببساطة:</b> عدد السكان في سنة الأساس.</p><p class="sf"><b>بالتفصيل:</b> أول رقم بنبدأ منه، ومتغيروش مع السنوات لأنه نقطة المقارنة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">g</b><span class="sar">معدل النمو السنوي</span><span class="sen">Growth rate</span></div><p class="sp"><b>ببساطة:</b> النسبة اللي بتزيد كل سنة.</p><p class="sf"><b>بالتفصيل:</b> بيتكتب عشري في الصيغة: 3% يبقى 0.03؛ ولو قلّ عن الصفر يبقى تناقص مش نمو.</p></li>
-<li class="sr"><div class="symh"><b class="sy">n</b><span class="sar">عدد السنوات</span><span class="sen">Number of years</span></div><p class="sp"><b>ببساطة:</b> عدد السنين اللي بنحسب عندها.</p><p class="sf"><b>بالتفصيل:</b> الأس هنا بيدخل بالسنين كلها مش ناقص واحد، لأن النمو بيبدأ من السنة الأولى.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">العدد الابتدائي</b><b class="sy lat">P₀</b><span class="sen">Initial population</span></div><p class="sp"><b>ببساطة:</b> عدد السكان في سنة الأساس.</p><p class="sf"><b>بالتفصيل:</b> أول رقم بنبدأ منه، ومتغيروش مع السنوات لأنه نقطة المقارنة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">معدل النمو السنوي</b><b class="sy lat">g</b><span class="sen">Growth rate</span></div><p class="sp"><b>ببساطة:</b> النسبة اللي بتزيد كل سنة.</p><p class="sf"><b>بالتفصيل:</b> بيتكتب عشري في الصيغة: 3% يبقى 0.03؛ ولو قلّ عن الصفر يبقى تناقص مش نمو.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">عدد السنوات</b><b class="sy lat">n</b><span class="sen">Number of years</span></div><p class="sp"><b>ببساطة:</b> عدد السنين اللي بنحسب عندها.</p><p class="sf"><b>بالتفصيل:</b> الأس هنا بيدخل بالسنين كلها مش ناقص واحد، لأن النمو بيبدأ من السنة الأولى.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> نمو سكان أو عملاء بنسبة سنوية ثابتة.</p>
 </article>
@@ -490,9 +494,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>نهاية الدالة لما المتغير يقرب من قيمة معينة = القيمة اللي الدالة بتقرب منها</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">a</b><span class="sar">القيمة اللي بنقرب منها</span><span class="sen">The approached value</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي x بتقرب منه.</p><p class="sf"><b>بالتفصيل:</b> مش شرط x توصله فعلاً؛ المهم الاتجاه، عشان كده النهاية ممكن توجد حتى لو الدالة مش معرّفة عند a.</p></li>
-<li class="sr"><div class="symh"><b class="sy">L</b><span class="sar">قيمة النهاية</span><span class="sen">The limit</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي الدالة بتقرب منه.</p><p class="sf"><b>بالتفصيل:</b> لو النهاية من الشمال واليمين طلعوا نفس الرقم يبقى النهاية موجودة وبتساوي الرقم ده.</p></li>
-<li class="sr"><div class="symh"><b class="sy">مش شرط</b><span class="sar">مش شرط</span><span class="sen">Not required</span></div><p class="sp"><b>ببساطة:</b> مش لازم قيمة الدالة عند النقطة تساوي النهاية.</p><p class="sf"><b>بالتفصيل:</b> الدالة ممكن تكون غير معرّفة عند النقطة أو قيمتها مختلفة، والنهاية برضه موجودة، لأن النهاية بتتكلم عن الاقتراب مش الوصول.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">القيمة اللي بنقرب منها</b><b class="sy lat">a</b><span class="sen">The approached value</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي x بتقرب منه.</p><p class="sf"><b>بالتفصيل:</b> مش شرط x توصله فعلاً؛ المهم الاتجاه، عشان كده النهاية ممكن توجد حتى لو الدالة مش معرّفة عند a.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">قيمة النهاية</b><b class="sy lat">L</b><span class="sen">The limit</span></div><p class="sp"><b>ببساطة:</b> الرقم اللي الدالة بتقرب منه.</p><p class="sf"><b>بالتفصيل:</b> لو النهاية من الشمال واليمين طلعوا نفس الرقم يبقى النهاية موجودة وبتساوي الرقم ده.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مش شرط</b><b class="sy lat">مش شرط</b><span class="sen">Not required</span></div><p class="sp"><b>ببساطة:</b> مش لازم قيمة الدالة عند النقطة تساوي النهاية.</p><p class="sf"><b>بالتفصيل:</b> الدالة ممكن تكون غير معرّفة عند النقطة أو قيمتها مختلفة، والنهاية برضه موجودة، لأن النهاية بتتكلم عن الاقتراب مش الوصول.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نسأل: الدالة بتقرب من كام لما x تقرب من رقم معين؟</p>
 </article>
@@ -501,7 +505,7 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>النهاية = قيمة الدالة عند النقطة لو الدالة متصلة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">متصلة</b><span class="sar">دالة متصلة</span><span class="sen">Continuous</span></div><p class="sp"><b>ببساطة:</b> دالة مفيش فيها قطع أو فجوة.</p><p class="sf"><b>بالتفصيل:</b> دوال كثيرة الحدود متصلة دايماً، والكسر متصل لو المقام مش صفر عند النقطة؛ وساعتها التعويض المباشر بيديك النهاية على طول.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">دالة متصلة</b><b class="sy lat">متصلة</b><span class="sen">Continuous</span></div><p class="sp"><b>ببساطة:</b> دالة مفيش فيها قطع أو فجوة.</p><p class="sf"><b>بالتفصيل:</b> دوال كثيرة الحدود متصلة دايماً، والكسر متصل لو المقام مش صفر عند النقطة؛ وساعتها التعويض المباشر بيديك النهاية على طول.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> أول حاجة نجربها في أي نهاية: عوّض. لو طلع رقم، خلصت.</p>
 </article>
@@ -511,8 +515,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>صفر ÷ صفر حالة عدم تعيين، والاختصار بيحوّل الدالة لصيغة معرّفة عند النقطة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">عدم تعيين</b><span class="sar">حالة عدم تعيين</span><span class="sen">Indeterminate form</span></div><p class="sp"><b>ببساطة:</b> صفر على صفر: مفيش إجابة من التعويض لوحده.</p><p class="sf"><b>بالتفصيل:</b> معناها إن البسط والمقام بيتصفروا في نفس النقطة، فلازم نحلل أو نضرب في المرافق قبل ما نعوّض تاني.</p></li>
-<li class="sr"><div class="symh"><b class="sy">العامل المشترك</b><span class="sar">العامل المشترك</span><span class="sen">Common factor</span></div><p class="sp"><b>ببساطة:</b> القوس اللي بيطلع من البسط والمقام.</p><p class="sf"><b>بالتفصيل:</b> بعد اختصاره بنعوّض تاني؛ لو فضل 0÷0 يبقى في عامل تاني مش مختصر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">حالة عدم تعيين</b><b class="sy lat">عدم تعيين</b><span class="sen">Indeterminate form</span></div><p class="sp"><b>ببساطة:</b> صفر على صفر: مفيش إجابة من التعويض لوحده.</p><p class="sf"><b>بالتفصيل:</b> معناها إن البسط والمقام بيتصفروا في نفس النقطة، فلازم نحلل أو نضرب في المرافق قبل ما نعوّض تاني.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">العامل المشترك</b><b class="sy lat">العامل المشترك</b><span class="sen">Common factor</span></div><p class="sp"><b>ببساطة:</b> القوس اللي بيطلع من البسط والمقام.</p><p class="sf"><b>بالتفصيل:</b> بعد اختصاره بنعوّض تاني؛ لو فضل 0÷0 يبقى في عامل تاني مش مختصر.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما التعويض يطلع 0÷0، فحلّل البسط والمقام واختصرهما.</p>
 </article>
@@ -525,8 +529,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>نهاية (1 ÷ x) لما x تكبر بلا حدود = 0</div>
 <div>نهاية (ثابت ÷ x^n) لما x تكبر بلا حدود = 0</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">x → ∞</b><span class="sar">x بتزيد بلا حدود</span><span class="sen">X tends to infinity</span></div><p class="sp"><b>ببساطة:</b> المتغير بيكبر من غير سقف.</p><p class="sf"><b>بالتفصيل:</b> في الحالة دي بنقسم على أعلى أس في المقام، وأي حد ثابت بالنسبة لـ x^n بيقرب من صفر.</p></li>
-<li class="sr"><div class="symh"><b class="sy">1 ÷ x</b><span class="sar">مقلوب x</span><span class="sen">Reciprocal of x</span></div><p class="sp"><b>ببساطة:</b> واحد على المتغير.</p><p class="sf"><b>بالتفصيل:</b> كل ما x تكبر الناتج بيصغر ويقرب من صفر، وده أساس كل نهايات الكسور عند اللانهاية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">x بتزيد بلا حدود</b><b class="sy lat">x → ∞</b><span class="sen">X tends to infinity</span></div><p class="sp"><b>ببساطة:</b> المتغير بيكبر من غير سقف.</p><p class="sf"><b>بالتفصيل:</b> في الحالة دي بنقسم على أعلى أس في المقام، وأي حد ثابت بالنسبة لـ x^n بيقرب من صفر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مقلوب x</b><b class="sy lat">1 ÷ x</b><span class="sen">Reciprocal of x</span></div><p class="sp"><b>ببساطة:</b> واحد على المتغير.</p><p class="sf"><b>بالتفصيل:</b> كل ما x تكبر الناتج بيصغر ويقرب من صفر، وده أساس كل نهايات الكسور عند اللانهاية.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> في نهايات الكسور لما x تكبر، أو النهايات المثلثية.</p>
 </article>
@@ -535,9 +539,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>نهاية الدالة من الشمال = نهاية الدالة من اليمين = نفس الرقم، وساعتها النهاية موجودة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">a⁻</b><span class="sar">من الشمال</span><span class="sen">From the left</span></div><p class="sp"><b>ببساطة:</b> قيم x الأقل من a.</p><p class="sf"><b>بالتفصيل:</b> بنستخدم القاعدة اللي تنفع للقيم الأصغر من a، ولو الدالة متعرّفة بقاعدتين لازم تجرب الاتجاهين.</p></li>
-<li class="sr"><div class="symh"><b class="sy">a⁺</b><span class="sar">من اليمين</span><span class="sen">From the right</span></div><p class="sp"><b>ببساطة:</b> قيم x الأكبر من a.</p><p class="sf"><b>بالتفصيل:</b> لو نهاية اليمين اختلفت عن نهاية الشمال يبقى النهاية مش موجودة، حتى لو كل واحدة منهم موجودة لوحدها.</p></li>
-<li class="sr"><div class="symh"><b class="sy">شرط الوجود</b><span class="sar">شرط الوجود</span><span class="sen">Condition for existence</span></div><p class="sp"><b>ببساطة:</b> النهايتين لازم يتساووا.</p><p class="sf"><b>بالتفصيل:</b> ده الشرط الوحيد لوجود النهاية عند نقطة، ومش كفاية إن الدالة تكون معرّفة هناك.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">من الشمال</b><b class="sy lat">a⁻</b><span class="sen">From the left</span></div><p class="sp"><b>ببساطة:</b> قيم x الأقل من a.</p><p class="sf"><b>بالتفصيل:</b> بنستخدم القاعدة اللي تنفع للقيم الأصغر من a، ولو الدالة متعرّفة بقاعدتين لازم تجرب الاتجاهين.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">من اليمين</b><b class="sy lat">a⁺</b><span class="sen">From the right</span></div><p class="sp"><b>ببساطة:</b> قيم x الأكبر من a.</p><p class="sf"><b>بالتفصيل:</b> لو نهاية اليمين اختلفت عن نهاية الشمال يبقى النهاية مش موجودة، حتى لو كل واحدة منهم موجودة لوحدها.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">شرط الوجود</b><b class="sy lat">شرط الوجود</b><span class="sen">Condition for existence</span></div><p class="sp"><b>ببساطة:</b> النهايتين لازم يتساووا.</p><p class="sf"><b>بالتفصيل:</b> ده الشرط الوحيد لوجود النهاية عند نقطة، ومش كفاية إن الدالة تكون معرّفة هناك.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما الدالة متعرّفة بقواعد مختلفة على الجانبين، أو نسأل هل النهاية موجودة.</p>
 </article>
@@ -548,7 +552,7 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>لو التعويض طلع صفر على صفر بنحلل أو نضرب في المرافق</div>
 <div>المرافق: (الجذر الأول − الجذر التاني) × (الجذر الأول + الجذر التاني) = الفرق بين ما تحت الجذرين</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">المرافق</b><span class="sar">المرافق</span><span class="sen">Conjugate</span></div><p class="sp"><b>ببساطة:</b> نفس المقدار بإشارة معاكسة في النص.</p><p class="sf"><b>بالتفصيل:</b> بنضرب البسط والمقام فيه عشان الجذور تروح ويفضل فرق مربعين، وبعدين نختصر ونعوّض.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">المرافق</b><b class="sy lat">المرافق</b><span class="sen">Conjugate</span></div><p class="sp"><b>ببساطة:</b> نفس المقدار بإشارة معاكسة في النص.</p><p class="sf"><b>بالتفصيل:</b> بنضرب البسط والمقام فيه عشان الجذور تروح ويفضل فرق مربعين، وبعدين نختصر ونعوّض.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما يكون في جذر وطلعت 0÷0، اضرب في المرافق.</p>
 </article>
@@ -559,9 +563,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>لو أعلى أس في البسط أكبر، النهاية لا نهائية</div>
 <div>لو أعلى أس في المقام أكبر، النهاية صفر</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">n &gt; m</b><span class="sar">أس البسط أكبر</span><span class="sen">Numerator degree higher</span></div><p class="sp"><b>ببساطة:</b> أعلى أس فوق أكبر من اللي تحت.</p><p class="sf"><b>بالتفصيل:</b> البسط بيكبر أسرع من المقام، فالناتج بيكبر بلا حدود والنهاية لا نهائية.</p></li>
-<li class="sr"><div class="symh"><b class="sy">n &lt; m</b><span class="sar">أس المقام أكبر</span><span class="sen">Denominator degree higher</span></div><p class="sp"><b>ببساطة:</b> أعلى أس تحت أكبر من اللي فوق.</p><p class="sf"><b>بالتفصيل:</b> المقام بيكبر أسرع، فالكسر بيصغر ويقرب من صفر.</p></li>
-<li class="sr"><div class="symh"><b class="sy">n = m</b><span class="sar">الأسس متساوية</span><span class="sen">Equal degrees</span></div><p class="sp"><b>ببساطة:</b> نفس أعلى أس في الاتجاهين.</p><p class="sf"><b>بالتفصيل:</b> النهاية بتبقى نسبة معامل أعلى أس في البسط لمعامل أعلى أس في المقام.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ن &gt; م</b><b class="sy lat">n &gt; m</b><span class="sar">أس البسط أكبر</span><span class="sen">Numerator degree higher</span></div><p class="sp"><b>ببساطة:</b> أعلى أس فوق أكبر من اللي تحت.</p><p class="sf"><b>بالتفصيل:</b> البسط بيكبر أسرع من المقام، فالناتج بيكبر بلا حدود والنهاية لا نهائية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ن &lt; م</b><b class="sy lat">n &lt; m</b><span class="sar">أس المقام أكبر</span><span class="sen">Denominator degree higher</span></div><p class="sp"><b>ببساطة:</b> أعلى أس تحت أكبر من اللي فوق.</p><p class="sf"><b>بالتفصيل:</b> المقام بيكبر أسرع، فالكسر بيصغر ويقرب من صفر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ن = م</b><b class="sy lat">n = m</b><span class="sar">الأسس متساوية</span><span class="sen">Equal degrees</span></div><p class="sp"><b>ببساطة:</b> نفس أعلى أس في الاتجاهين.</p><p class="sf"><b>بالتفصيل:</b> النهاية بتبقى نسبة معامل أعلى أس في البسط لمعامل أعلى أس في المقام.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> في مسائل التكاليف والمتوسطات لما الكمية تكبر جدا.</p>
 </article>
@@ -574,8 +578,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>المشتقة = معدل التغير اللحظي</div>
 <div>مشتقة الدالة عند النقطة = نهاية [قيمة الدالة عند x + h ناقص قيمتها عند x] ÷ h لما h تقرب من صفر</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">h</b><span class="sar">التغير الصغير في x</span><span class="sen">Change in x</span></div><p class="sp"><b>ببساطة:</b> الزيادة الصغيرة اللي بنزودها على المتغير.</p><p class="sf"><b>بالتفصيل:</b> بتقرب من صفر عشان نطلع المعدل عند لحظة واحدة مش متوسط على فترة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">f'(x)</b><span class="sar">المشتقة الأولى</span><span class="sen">First derivative</span></div><p class="sp"><b>ببساطة:</b> سرعة تغير الدالة عند النقطة.</p><p class="sf"><b>بالتفصيل:</b> بتقول لو زودنا الإنتاج وحدة، التكلفة أو الإيراد أو الربح هيتغير قد إيه، وهي أساس كل قرارات الحدية في الكتاب.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">التغير الصغير في x</b><b class="sy lat">h</b><span class="sen">Change in x</span></div><p class="sp"><b>ببساطة:</b> الزيادة الصغيرة اللي بنزودها على المتغير.</p><p class="sf"><b>بالتفصيل:</b> بتقرب من صفر عشان نطلع المعدل عند لحظة واحدة مش متوسط على فترة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ف'(كس)</b><b class="sy lat">f'(x)</b><span class="sar">المشتقة الأولى</span><span class="sen">First derivative</span></div><p class="sp"><b>ببساطة:</b> سرعة تغير الدالة عند النقطة.</p><p class="sf"><b>بالتفصيل:</b> بتقول لو زودنا الإنتاج وحدة، التكلفة أو الإيراد أو الربح هيتغير قد إيه، وهي أساس كل قرارات الحدية في الكتاب.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نسأل: لو زودنا الإنتاج وحدة، التكلفة/الإيراد/الربح هيتغير قد إيه؟</p>
 </article>
@@ -590,8 +594,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>مشتقة (ثابت × دالة) = الثابت × مشتقة الدالة</div>
 <div>مشتقة (دالة + أو − دالة) = مشتقة الأولى + أو − مشتقة التانية</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">k</b><span class="sar">عدد ثابت</span><span class="sen">Constant</span></div><p class="sp"><b>ببساطة:</b> رقم مش متغير زي 5 أو 2000.</p><p class="sf"><b>بالتفصيل:</b> مشتقتها صفر لأن الرقم الثابت مبيتغيرش، والثابت المضروب في دالة بيطلع بره الاشتقاق زي ما هو.</p></li>
-<li class="sr"><div class="symh"><b class="sy">n</b><span class="sar">الأس</span><span class="sen">Exponent</span></div><p class="sp"><b>ببساطة:</b> الأس اللي المتغير مرفوع ليه.</p><p class="sf"><b>بالتفصيل:</b> بنزّله يضرب في المعامل ونقلل الأس واحد؛ ولو الأس صفر تبقى الدالة ثابتة ومشتقتها صفر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">عدد ثابت</b><b class="sy lat">k</b><span class="sen">Constant</span></div><p class="sp"><b>ببساطة:</b> رقم مش متغير زي 5 أو 2000.</p><p class="sf"><b>بالتفصيل:</b> مشتقتها صفر لأن الرقم الثابت مبيتغيرش، والثابت المضروب في دالة بيطلع بره الاشتقاق زي ما هو.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الأس</b><b class="sy lat">n</b><span class="sen">Exponent</span></div><p class="sp"><b>ببساطة:</b> الأس اللي المتغير مرفوع ليه.</p><p class="sf"><b>بالتفصيل:</b> بنزّله يضرب في المعامل ونقلل الأس واحد؛ ولو الأس صفر تبقى الدالة ثابتة ومشتقتها صفر.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> أساس كل مسألة تفاضل: نزّل الأس واضرب، وقلّل الأس واحد.</p>
 </article>
@@ -602,8 +606,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>التكلفة الحدية = مشتقة دالة التكلفة</div>
 <div>الإيراد الحدي = مشتقة دالة الإيراد</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة إنتاج وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> بنحسبها باشتقاق دالة التكلفة؛ لو طلعت أقل من السعر يبقى الوحدة الجديدة بتضيف ربح.</p></li>
-<li class="sr"><div class="symh"><b class="sy">MR</b><span class="sar">الإيراد الحدي</span><span class="sen">Marginal Revenue</span></div><p class="sp"><b>ببساطة:</b> الإيراد اللي بيضيفه بيع وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> في سوق المنافسة الكاملة بيساوي السعر، وفي السوق غير الكامل بيقل مع كل وحدة عشان لازم تنزّل السعر عشان تبيع أكتر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م ك</b><b class="sy lat">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة إنتاج وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> بنحسبها باشتقاق دالة التكلفة؛ لو طلعت أقل من السعر يبقى الوحدة الجديدة بتضيف ربح.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م ر</b><b class="sy lat">MR</b><span class="sar">الإيراد الحدي</span><span class="sen">Marginal Revenue</span></div><p class="sp"><b>ببساطة:</b> الإيراد اللي بيضيفه بيع وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> في سوق المنافسة الكاملة بيساوي السعر، وفي السوق غير الكامل بيقل مع كل وحدة عشان لازم تنزّل السعر عشان تبيع أكتر.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> قرارات الإنتاج: هل الوحدة الجديدة بتزوّد الربح ولا لأ؟</p>
 </article>
@@ -616,8 +620,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>شرط الدرجة الأولى: مشتقة الربح = صفر، يعني الإيراد الحدي = التكلفة الحدية</div>
 <div>شرط الدرجة الثانية: المشتقة التانية للربح أصغر من صفر</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">P'(x) = 0</b><span class="sar">شرط الدرجة الأولى</span><span class="sen">First-order condition</span></div><p class="sp"><b>ببساطة:</b> النقطة اللي عندها الربح بيقف عن الزيادة.</p><p class="sf"><b>بالتفصيل:</b> بتديك الكمية الحرجة، وبنساويها بصفر عشان نطلعها، بس لوحدها مش كفاية لأنها ممكن تكون أقل ربح مش أقصاه.</p></li>
-<li class="sr"><div class="symh"><b class="sy">P''(x) &lt; 0</b><span class="sar">شرط الدرجة الثانية</span><span class="sen">Second-order condition</span></div><p class="sp"><b>ببساطة:</b> تأكيد إن النقطة عظمى مش صغرى.</p><p class="sf"><b>بالتفصيل:</b> لما المشتقة التانية سالبة يبقى المنحنى مقوّس لتحت، يعني إحنا على قمة الربح مش في قاعه.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">پ'(كس) = 0</b><b class="sy lat">P'(x) = 0</b><span class="sar">شرط الدرجة الأولى</span><span class="sen">First-order condition</span></div><p class="sp"><b>ببساطة:</b> النقطة اللي عندها الربح بيقف عن الزيادة.</p><p class="sf"><b>بالتفصيل:</b> بتديك الكمية الحرجة، وبنساويها بصفر عشان نطلعها، بس لوحدها مش كفاية لأنها ممكن تكون أقل ربح مش أقصاه.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">پ''(كس) &lt; 0</b><b class="sy lat">P''(x) &lt; 0</b><span class="sar">شرط الدرجة الثانية</span><span class="sen">Second-order condition</span></div><p class="sp"><b>ببساطة:</b> تأكيد إن النقطة عظمى مش صغرى.</p><p class="sf"><b>بالتفصيل:</b> لما المشتقة التانية سالبة يبقى المنحنى مقوّس لتحت، يعني إحنا على قمة الربح مش في قاعه.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نسأل: كام وحدة تعطي أقصى ربح؟</p>
 </article>
@@ -628,8 +632,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>متوسط السرعة = المسافة المقطوعة ÷ الزمن</div>
 <div>السرعة اللحظية = مشتقة المسافة بالنسبة للزمن</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">Δs</b><span class="sar">المسافة المقطوعة</span><span class="sen">Change in distance</span></div><p class="sp"><b>ببساطة:</b> قد إيه اتحرك في الفترة.</p><p class="sf"><b>بالتفصيل:</b> بيتقسم على الزمن عشان نطلع متوسط السرعة على الفترة كلها، مش السرعة في لحظة معينة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">Δt</b><span class="sar">التغير في الزمن</span><span class="sen">Change in time</span></div><p class="sp"><b>ببساطة:</b> مدة الفترة الزمنية.</p><p class="sf"><b>بالتفصيل:</b> كل ما صغرت الفترة، المتوسط قرب من السرعة اللحظية، ولما تقرب من صفر بنوصل للمشتقة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">المسافة المقطوعة</b><b class="sy lat">Δs</b><span class="sen">Change in distance</span></div><p class="sp"><b>ببساطة:</b> قد إيه اتحرك في الفترة.</p><p class="sf"><b>بالتفصيل:</b> بيتقسم على الزمن عشان نطلع متوسط السرعة على الفترة كلها، مش السرعة في لحظة معينة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">التغير في الزمن</b><b class="sy lat">Δt</b><span class="sen">Change in time</span></div><p class="sp"><b>ببساطة:</b> مدة الفترة الزمنية.</p><p class="sf"><b>بالتفصيل:</b> كل ما صغرت الفترة، المتوسط قرب من السرعة اللحظية، ولما تقرب من صفر بنوصل للمشتقة.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> للفرق بين معدل التغير المتوسط على فترة، والمعدل عند لحظة.</p>
 </article>
@@ -640,8 +644,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>معدل التغير المتوسط = [قيمة الدالة عند b ناقص قيمتها عند a] ÷ (b − a)</div>
 <div>معدل التغير اللحظي = المشتقة عند النقطة</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">a, b</b><span class="sar">طرفي الفترة</span><span class="sen">Endpoints of interval</span></div><p class="sp"><b>ببساطة:</b> بداية ونهاية الفترة الزمنية.</p><p class="sf"><b>بالتفصيل:</b> الفرق بينهم هو المقام، وكل ما الفترة صغرت المتوسط قرب من اللحظي.</p></li>
-<li class="sr"><div class="symh"><b class="sy">f'(a)</b><span class="sar">المشتقة عند النقطة</span><span class="sen">Derivative at a</span></div><p class="sp"><b>ببساطة:</b> معدل التغير في اللحظة نفسها.</p><p class="sf"><b>بالتفصيل:</b> السؤال بكلمة «لحظي» أو «عند» بيطلب المشتقة، وبكلمة «متوسط» بيطلب الصيغة بالقسمة على الفترة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا, ب</b><b class="sy lat">a, b</b><span class="sar">طرفي الفترة</span><span class="sen">Endpoints of interval</span></div><p class="sp"><b>ببساطة:</b> بداية ونهاية الفترة الزمنية.</p><p class="sf"><b>بالتفصيل:</b> الفرق بينهم هو المقام، وكل ما الفترة صغرت المتوسط قرب من اللحظي.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ف'(ا)</b><b class="sy lat">f'(a)</b><span class="sar">المشتقة عند النقطة</span><span class="sen">Derivative at a</span></div><p class="sp"><b>ببساطة:</b> معدل التغير في اللحظة نفسها.</p><p class="sf"><b>بالتفصيل:</b> السؤال بكلمة «لحظي» أو «عند» بيطلب المشتقة، وبكلمة «متوسط» بيطلب الصيغة بالقسمة على الفترة.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما السؤال يقول "متوسط" أو "لحظي" — الفرق في الصيغة.</p>
 </article>
@@ -658,8 +662,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>مشتقة e^x = e^x</div>
 <div>مشتقة ln x = 1 ÷ x</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">n</b><span class="sar">الأس</span><span class="sen">Exponent</span></div><p class="sp"><b>ببساطة:</b> الأس في قواعد الاشتقاق.</p><p class="sf"><b>بالتفصيل:</b> أي أس ثابت بنزّله معامل ونقلل الأس واحد، والقاعدة دي بتغطي أغلب المسائل.</p></li>
-<li class="sr"><div class="symh"><b class="sy">e</b><span class="sar">أساس اللوغاريتم الطبيعي</span><span class="sen">Euler's number</span></div><p class="sp"><b>ببساطة:</b> رقم تقريبه 2.718.</p><p class="sf"><b>بالتفصيل:</b> دالة e^x هي الوحيدة اللي مشتقتها نفسها، وده اللي بيخليها أساس الفوايد المركبة والنمو المستمر.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الأس</b><b class="sy lat">n</b><span class="sen">Exponent</span></div><p class="sp"><b>ببساطة:</b> الأس في قواعد الاشتقاق.</p><p class="sf"><b>بالتفصيل:</b> أي أس ثابت بنزّله معامل ونقلل الأس واحد، والقاعدة دي بتغطي أغلب المسائل.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">أساس اللوغاريتم الطبيعي</b><b class="sy lat">e</b><span class="sen">Euler's number</span></div><p class="sp"><b>ببساطة:</b> رقم تقريبه 2.718.</p><p class="sf"><b>بالتفصيل:</b> دالة e^x هي الوحيدة اللي مشتقتها نفسها، وده اللي بيخليها أساس الفوايد المركبة والنمو المستمر.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> مرجع سريع قبل حل أي مسألة اشتقاق.</p>
 </article>
@@ -670,8 +674,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>مشتقة (دالة × دالة) = مشتقة الأولى × التانية + الأولى × مشتقة التانية</div>
 <div>مشتقة دالة جوه دالة = مشتقة الخارجية × مشتقة الداخلية</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">u, v</b><span class="sar">دالتين مضروبتين</span><span class="sen">Two functions</span></div><p class="sp"><b>ببساطة:</b> الدالتين اللي بنشتق حاصل ضربهم.</p><p class="sf"><b>بالتفصيل:</b> بنشتق واحدة نسيب التانية، وبعدين نعكس، ونجمع؛ النسيان بيخلي المشتقة ناقصة حد.</p></li>
-<li class="sr"><div class="symh"><b class="sy">g</b><span class="sar">الدالة الداخلية</span><span class="sen">Inner function</span></div><p class="sp"><b>ببساطة:</b> الدالة اللي جوه القوس.</p><p class="sf"><b>بالتفصيل:</b> في قاعدة السلسلة بنشتق الخارجية الأول ونسيب الداخلية زي ما هي، وبعدين نضرب في مشتقة الداخلية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">و, ڤ</b><b class="sy lat">u, v</b><span class="sar">دالتين مضروبتين</span><span class="sen">Two functions</span></div><p class="sp"><b>ببساطة:</b> الدالتين اللي بنشتق حاصل ضربهم.</p><p class="sf"><b>بالتفصيل:</b> بنشتق واحدة نسيب التانية، وبعدين نعكس، ونجمع؛ النسيان بيخلي المشتقة ناقصة حد.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الدالة الداخلية</b><b class="sy lat">g</b><span class="sen">Inner function</span></div><p class="sp"><b>ببساطة:</b> الدالة اللي جوه القوس.</p><p class="sf"><b>بالتفصيل:</b> في قاعدة السلسلة بنشتق الخارجية الأول ونسيب الداخلية زي ما هي، وبعدين نضرب في مشتقة الداخلية.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما الدالة مضروبة في دالة تانية، أو دالة جوه دالة (قوس مرفوع لأس).</p>
 </article>
@@ -682,8 +686,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>المشتقة التانية = مشتقة المشتقة الأولى</div>
 <div>المشتقة التانية أكبر من صفر معناها تقعر لأعلى ونقطة صغرى، وأصغر من صفر معناها تقعر لأسفل ونقطة عظمى</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">f''</b><span class="sar">المشتقة التانية</span><span class="sen">Second derivative</span></div><p class="sp"><b>ببساطة:</b> مشتقة المشتقة الأولى.</p><p class="sf"><b>بالتفصيل:</b> بتقول معدل التغير نفسه بيتغير إزاي، وبتستخدم للتأكد إن النقطة الحرجة عظمى ولا صغرى.</p></li>
-<li class="sr"><div class="symh"><b class="sy">التسارع</b><span class="sar">التسارع</span><span class="sen">Acceleration</span></div><p class="sp"><b>ببساطة:</b> مشتقة السرعة بالنسبة للزمن.</p><p class="sf"><b>بالتفصيل:</b> لو السرعة هي مشتقة المسافة، التسارع مشتقة المشتقة التانية، وده نفس فكرة المشتقة التانية في المسائل الاقتصادية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">المشتقة التانية</b><b class="sy lat">f''</b><span class="sen">Second derivative</span></div><p class="sp"><b>ببساطة:</b> مشتقة المشتقة الأولى.</p><p class="sf"><b>بالتفصيل:</b> بتقول معدل التغير نفسه بيتغير إزاي، وبتستخدم للتأكد إن النقطة الحرجة عظمى ولا صغرى.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">التسارع</b><b class="sy lat">التسارع</b><span class="sen">Acceleration</span></div><p class="sp"><b>ببساطة:</b> مشتقة السرعة بالنسبة للزمن.</p><p class="sf"><b>بالتفصيل:</b> لو السرعة هي مشتقة المسافة، التسارع مشتقة المشتقة التانية، وده نفس فكرة المشتقة التانية في المسائل الاقتصادية.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> للتأكد إن النقطة الحرجة عظمى ولا صغرى، أو لتحليل التقعر.</p>
 </article>
@@ -692,8 +696,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>التكلفة الحدية = مشتقة التكلفة = 3 × a × x² + 2 × b × x + c لو التكلفة = a x³ + b x² + c x + d</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">a, b, c, d</b><span class="sar">معاملات دالة التكلفة</span><span class="sen">Coefficients of the cost function</span></div><p class="sp"><b>ببساطة:</b> الأرقام اللي في دالة التكلفة التكعيبية.</p><p class="sf"><b>بالتفصيل:</b> كل واحد بيقلّ أسّه في الاشتقاق؛ والثابت d مشتقتها صفر لأنها مش بتتأثر بالكمية.</p></li>
-<li class="sr"><div class="symh"><b class="sy">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الإضافية.</p><p class="sf"><b>بالتفصيل:</b> في التكعيبية بتتغير مع كل كمية، وده الفرق الجوهري عن النموذج الخطي اللي التكلفة الحدية فيه ثابتة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا, ب, ك, د</b><b class="sy lat">a, b, c, d</b><span class="sar">معاملات دالة التكلفة</span><span class="sen">Coefficients of the cost function</span></div><p class="sp"><b>ببساطة:</b> الأرقام اللي في دالة التكلفة التكعيبية.</p><p class="sf"><b>بالتفصيل:</b> كل واحد بيقلّ أسّه في الاشتقاق؛ والثابت d مشتقتها صفر لأنها مش بتتأثر بالكمية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م ك</b><b class="sy lat">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الإضافية.</p><p class="sf"><b>بالتفصيل:</b> في التكعيبية بتتغير مع كل كمية، وده الفرق الجوهري عن النموذج الخطي اللي التكلفة الحدية فيه ثابتة.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما التكلفة مش خطية، فالتكلفة الحدية بتتغير مع كل كمية.</p>
 </article>
@@ -704,8 +708,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الإيراد الحدي = التكلفة الحدية</div>
 <div>المشتقة التانية للربح أصغر من صفر للتأكيد</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">MR</b><span class="sar">الإيراد الحدي</span><span class="sen">Marginal Revenue</span></div><p class="sp"><b>ببساطة:</b> اللي بيدخل من بيع وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> طول ما هو أكبر من التكلفة الحدية الإنتاج بيضيف ربح، ولما يتساووا بيقف الربح عن الزيادة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> اللي بيتدفع لإنتاج وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> قاعدة القرار: كمّل إنتاج طول ما الإيراد الحدي أكبر، ووقّف عند التساوي، وراجع شرط الدرجة التانية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م ر</b><b class="sy lat">MR</b><span class="sar">الإيراد الحدي</span><span class="sen">Marginal Revenue</span></div><p class="sp"><b>ببساطة:</b> اللي بيدخل من بيع وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> طول ما هو أكبر من التكلفة الحدية الإنتاج بيضيف ربح، ولما يتساووا بيقف الربح عن الزيادة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م ك</b><b class="sy lat">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> اللي بيتدفع لإنتاج وحدة زيادة.</p><p class="sf"><b>بالتفصيل:</b> قاعدة القرار: كمّل إنتاج طول ما الإيراد الحدي أكبر، ووقّف عند التساوي، وراجع شرط الدرجة التانية.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> القاعدة الأساسية في الاقتصاد: كمّل إنتاج طول ما الإيراد الحدي أكبر من التكلفة الحدية.</p>
 </article>
@@ -716,9 +720,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>المرونة = (التغير في الكمية ÷ الكمية) ÷ (التغير في السعر ÷ السعر)</div>
 <div>المرونة = (مشتقة الكمية بالنسبة للسعر) × (السعر ÷ الكمية)</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">E</b><span class="sar">مرونة الطلب السعرية</span><span class="sen">Price elasticity of demand</span></div><p class="sp"><b>ببساطة:</b> الطلب بيتأثر بالسعر قد إيه.</p><p class="sf"><b>بالتفصيل:</b> بتتقاس بالنسبة المئوية عشان تتقارن بين منتجات مختلفة؛ من غير النسب المئوية الرقم بيبقى بلا معنى.</p></li>
-<li class="sr"><div class="symh"><b class="sy">|E| &gt; 1</b><span class="sar">طلب مرن</span><span class="sen">Elastic demand</span></div><p class="sp"><b>ببساطة:</b> الطلب بيتغير أكتر من السعر.</p><p class="sf"><b>بالتفصيل:</b> لو رفعت السعر 1% الطلب هيقل أكتر من 1% فالإيراد هيقل، وده بيأثر في قرار السعر على طول.</p></li>
-<li class="sr"><div class="symh"><b class="sy">|E| &lt; 1</b><span class="sar">طلب غير مرن</span><span class="sen">Inelastic demand</span></div><p class="sp"><b>ببساطة:</b> الطلب بيتغير أقل من السعر.</p><p class="sf"><b>بالتفصيل:</b> لو رفعت السعر 1% الطلب هيقل أقل من 1% فالإيراد هيزيد؛ ده حال السلع الأساسية زي الدواء والخبز.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">مرونة الطلب السعرية</b><b class="sy lat">E</b><span class="sen">Price elasticity of demand</span></div><p class="sp"><b>ببساطة:</b> الطلب بيتأثر بالسعر قد إيه.</p><p class="sf"><b>بالتفصيل:</b> بتتقاس بالنسبة المئوية عشان تتقارن بين منتجات مختلفة؛ من غير النسب المئوية الرقم بيبقى بلا معنى.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">طلب مرن</b><b class="sy lat">|E| &gt; 1</b><span class="sen">Elastic demand</span></div><p class="sp"><b>ببساطة:</b> الطلب بيتغير أكتر من السعر.</p><p class="sf"><b>بالتفصيل:</b> لو رفعت السعر 1% الطلب هيقل أكتر من 1% فالإيراد هيقل، وده بيأثر في قرار السعر على طول.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">طلب غير مرن</b><b class="sy lat">|E| &lt; 1</b><span class="sen">Inelastic demand</span></div><p class="sp"><b>ببساطة:</b> الطلب بيتغير أقل من السعر.</p><p class="sf"><b>بالتفصيل:</b> لو رفعت السعر 1% الطلب هيقل أقل من 1% فالإيراد هيزيد؛ ده حال السلع الأساسية زي الدواء والخبز.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نسأل: لو رفعنا السعر 1%، الطلب هيقل بكام في المية؟</p>
 </article>
@@ -729,9 +733,9 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>الإنتاجية الحدية للعمل = مشتقة الإنتاج بالنسبة لعدد العمال</div>
 <div>الإنتاجية الحدية للعمل = التغير في الإنتاج ÷ التغير في عدد العمال</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">Q</b><span class="sar">الإنتاج</span><span class="sen">Quantity produced</span></div><p class="sp"><b>ببساطة:</b> عدد الوحدات المنتجة.</p><p class="sf"><b>بالتفصيل:</b> في دالة الإنتاج بيعتمد على عدد العمال ورأس المال، وبنشتقه بالنسبة للعمال عشان نطلع الإضافة.</p></li>
-<li class="sr"><div class="symh"><b class="sy">L</b><span class="sar">عدد العمال</span><span class="sen">Labor</span></div><p class="sp"><b>ببساطة:</b> عدد العمال أو ساعات العمل.</p><p class="sf"><b>بالتفصيل:</b> المتغير اللي بنشتق بالنسبة ليه؛ زيادة عامل واحد بتزود الإنتاج بمقدار الإنتاجية الحدية.</p></li>
-<li class="sr"><div class="symh"><b class="sy">MPL</b><span class="sar">الإنتاجية الحدية للعمل</span><span class="sen">Marginal Product of Labor</span></div><p class="sp"><b>ببساطة:</b> العامل الجديد بيضيف كام وحدة.</p><p class="sf"><b>بالتفصيل:</b> بتنزل مع زيادة العمال بسبب قانون تناقص الغلة، وده اللي بيحدد عدد العمال الأمثل.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">الإنتاج</b><b class="sy lat">Q</b><span class="sen">Quantity produced</span></div><p class="sp"><b>ببساطة:</b> عدد الوحدات المنتجة.</p><p class="sf"><b>بالتفصيل:</b> في دالة الإنتاج بيعتمد على عدد العمال ورأس المال، وبنشتقه بالنسبة للعمال عشان نطلع الإضافة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">عدد العمال</b><b class="sy lat">L</b><span class="sen">Labor</span></div><p class="sp"><b>ببساطة:</b> عدد العمال أو ساعات العمل.</p><p class="sf"><b>بالتفصيل:</b> المتغير اللي بنشتق بالنسبة ليه؛ زيادة عامل واحد بتزود الإنتاج بمقدار الإنتاجية الحدية.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م پ ل</b><b class="sy lat">MPL</b><span class="sar">الإنتاجية الحدية للعمل</span><span class="sen">Marginal Product of Labor</span></div><p class="sp"><b>ببساطة:</b> العامل الجديد بيضيف كام وحدة.</p><p class="sf"><b>بالتفصيل:</b> بتنزل مع زيادة العمال بسبب قانون تناقص الغلة، وده اللي بيحدد عدد العمال الأمثل.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> لما نسأل: العامل الجديد بيضيف كام وحدة إنتاج؟</p>
 </article>
@@ -742,8 +746,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div>تعظيم الربح: الإيراد الحدي = التكلفة الحدية</div>
 <div>تدنية التكلفة المتوسطة: مشتقة التكلفة المتوسطة = صفر</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">AC</b><span class="sar">التكلفة المتوسطة</span><span class="sen">Average Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الواحدة.</p><p class="sf"><b>بالتفصيل:</b> بنشتقها ونساويها بصفر عشان نطلع الكمية اللي بتدي أقل تكلفة للوحدة، وهي غير كمية أقصى ربح.</p></li>
-<li class="sr"><div class="symh"><b class="sy">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الأخيرة.</p><p class="sf"><b>بالتفصيل:</b> في أقل نقطة لتكلفة الوحدة، التكلفة الحدية بتتساوى مع المتوسطة، وده معنى إن المتوسط وقف عن النزول.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">ا ك</b><b class="sy lat">AC</b><span class="sar">التكلفة المتوسطة</span><span class="sen">Average Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الواحدة.</p><p class="sf"><b>بالتفصيل:</b> بنشتقها ونساويها بصفر عشان نطلع الكمية اللي بتدي أقل تكلفة للوحدة، وهي غير كمية أقصى ربح.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م ك</b><b class="sy lat">MC</b><span class="sar">التكلفة الحدية</span><span class="sen">Marginal Cost</span></div><p class="sp"><b>ببساطة:</b> تكلفة الوحدة الأخيرة.</p><p class="sf"><b>بالتفصيل:</b> في أقل نقطة لتكلفة الوحدة، التكلفة الحدية بتتساوى مع المتوسطة، وده معنى إن المتوسط وقف عن النزول.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> قرارات: أقصى ربح، أو أقل تكلفة للوحدة.</p>
 </article>
@@ -753,7 +757,7 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>الخطوات: اكتب دالة الربح، اشتقها، ساويها بصفر، حل، تأكد بالمشتقة التانية</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">الخطوات</b><span class="sar">خطوات الحل</span><span class="sen">Solution steps</span></div><p class="sp"><b>ببساطة:</b> الترتيب اللي بتحل بيه أي مسألة تعظيم.</p><p class="sf"><b>بالتفصيل:</b> الخطوة اللي بيغفلها أغلب الطلبة هي التأكد بالمشتقة التانية، ومن غيرها الإجابة ناقصة.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">خطوات الحل</b><b class="sy lat">الخطوات</b><span class="sen">Solution steps</span></div><p class="sp"><b>ببساطة:</b> الترتيب اللي بتحل بيه أي مسألة تعظيم.</p><p class="sf"><b>بالتفصيل:</b> الخطوة اللي بيغفلها أغلب الطلبة هي التأكد بالمشتقة التانية، ومن غيرها الإجابة ناقصة.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> أي مسألة كلامية عن أقصى ربح أو أقل تكلفة.</p>
 </article>
@@ -762,8 +766,8 @@ details.ch[open]>summary{border-bottom:1.5px solid var(--line)}
 <div class="rd"><b>تقراه بالعربي كده</b>
 <div>الأسئلة المقالية بتطلب الخطوات، والاختيار من متعدد بيركز على التعويض الصح</div>
 </div><ul class="syms">
-<li class="sr"><div class="symh"><b class="sy">المقالي</b><span class="sar">سؤال مقالي</span><span class="sen">Essay question</span></div><p class="sp"><b>ببساطة:</b> سؤال بيطلب شرح خطوات الحل.</p><p class="sf"><b>بالتفصيل:</b> اكتب القانون الأول، بعدين التعويض، بعدين الناتج، واذكر شرط الدرجة التانية لو السؤال عن تعظيم.</p></li>
-<li class="sr"><div class="symh"><b class="sy">MCQ</b><span class="sar">اختيار من متعدد</span><span class="sen">Multiple Choice Question</span></div><p class="sp"><b>ببساطة:</b> سؤال بإجابة واحدة صح من الاختيارات.</p><p class="sf"><b>بالتفصيل:</b> أغلب الغلط فيه تعويض في قانون غلط أو إغفال إشارة سالب، فحدد القانون قبل ما تختار.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">سؤال مقالي</b><b class="sy lat">المقالي</b><span class="sen">Essay question</span></div><p class="sp"><b>ببساطة:</b> سؤال بيطلب شرح خطوات الحل.</p><p class="sf"><b>بالتفصيل:</b> اكتب القانون الأول، بعدين التعويض، بعدين الناتج، واذكر شرط الدرجة التانية لو السؤال عن تعظيم.</p></li>
+<li class="sr"><div class="symh"><b class="sy ar">م ك ق</b><b class="sy lat">MCQ</b><span class="sar">اختيار من متعدد</span><span class="sen">Multiple Choice Question</span></div><p class="sp"><b>ببساطة:</b> سؤال بإجابة واحدة صح من الاختيارات.</p><p class="sf"><b>بالتفصيل:</b> أغلب الغلط فيه تعويض في قانون غلط أو إغفال إشارة سالب، فحدد القانون قبل ما تختار.</p></li>
 </ul>
 <p class="use"><b>امتى نستخدمه:</b> مراجعة سريعة: كل سؤال تقييمي بيرجع لقانون واحد من الفصل.</p>
 </article>
